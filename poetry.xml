@@ -3,11 +3,55 @@
   <generator uri="https://jekyllrb.com/" version="4.3.3">Jekyll</generator>
   <link href="https://www.binwang.me/poetry.xml" rel="self" type="application/atom+xml" />
   <link href="https://www.binwang.me/poetry.html" rel="alternate" type="text/html" />
-  <updated>2026-09-30T09:20:47-04:00</updated>
+  <updated>2026-10-23T00:08:12-04:00</updated>
   <id>https://www.binwang.me/poetry.xml</id>
   <title type="html">Bin Wang - My Personal Blog — Poetry</title>
   <subtitle>Poems by Bin Wang</subtitle>
   
+  
+  <entry>
+    <title type="html">秋日公园</title>
+    <link href="https://www.binwang.me/poetry.html#秋日公园" rel="alternate" type="text/html" title="秋日公园" />
+    <published>2026-10-22T00:00:00-04:00</published>
+    <updated>2026-10-22T00:00:00-04:00</updated>
+    <id>https://www.binwang.me/poetry.html#秋日公园</id>
+    <content type="html" xml:base="https://www.binwang.me/poetry.html">
+      <![CDATA[<p>天高无片云，明光移四时。</p>
+
+<p>枫树燃其叶，松树曳其枝。</p>
+
+<p>老者步闲闲，学生走迟迟。</p>
+
+<p>少见中年者，当为生计驰。</p>]]>
+    </content>
+    <summary type="html">
+      <![CDATA[&lt;p&gt;天高无片云，明光移四时。&lt;/p&gt;
+
+&lt;p&gt;枫树燃其叶，松树曳其枝。&lt;/p&gt;
+
+&lt;p&gt;老者步闲闲，学生走迟迟。&lt;/p&gt;
+
+&lt;p&gt;少见中年者，当为生计驰。&lt;/p&gt;]]>
+    </summary>
+  </entry>
+  
+  <entry>
+    <title type="html">深夜杂句</title>
+    <link href="https://www.binwang.me/poetry.html#深夜杂句" rel="alternate" type="text/html" title="深夜杂句" />
+    <published>2026-10-22T00:00:00-04:00</published>
+    <updated>2026-10-22T00:00:00-04:00</updated>
+    <id>https://www.binwang.me/poetry.html#深夜杂句</id>
+    <content type="html" xml:base="https://www.binwang.me/poetry.html">
+      <![CDATA[<p>手中三尺剑，柴米费心思。</p>
+
+<p>儿女夜啼处，杂句赋成诗。</p>]]>
+    </content>
+    <summary type="html">
+      <![CDATA[&lt;p&gt;手中三尺剑，柴米费心思。&lt;/p&gt;
+
+&lt;p&gt;儿女夜啼处，杂句赋成诗。&lt;/p&gt;]]>
+    </summary>
+  </entry>
   
   <entry>
     <title type="html">夏夜有雨</title>
@@ -590,58 +634,6 @@
 &lt;p&gt;梦里暗香闻。&lt;/p&gt;
 
 &lt;p&gt;朱唇暖玉，微颦浅笑，雨雾氤氲。&lt;/p&gt;]]>
-    </summary>
-  </entry>
-  
-  <entry>
-    <title type="html">大雪</title>
-    <link href="https://www.binwang.me/poetry.html#大雪" rel="alternate" type="text/html" title="大雪" />
-    <published>2022-11-23T00:00:00-05:00</published>
-    <updated>2022-11-23T00:00:00-05:00</updated>
-    <id>https://www.binwang.me/poetry.html#大雪</id>
-    <content type="html" xml:base="https://www.binwang.me/poetry.html">
-      <![CDATA[<p>冬来风雪绕庐，</p>
-
-<p>砂锅慢煮时蔬。</p>
-
-<p>饭后闲来无事，</p>
-
-<p>煮酒烹茶看书。</p>]]>
-    </content>
-    <summary type="html">
-      <![CDATA[&lt;p&gt;冬来风雪绕庐，&lt;/p&gt;
-
-&lt;p&gt;砂锅慢煮时蔬。&lt;/p&gt;
-
-&lt;p&gt;饭后闲来无事，&lt;/p&gt;
-
-&lt;p&gt;煮酒烹茶看书。&lt;/p&gt;]]>
-    </summary>
-  </entry>
-  
-  <entry>
-    <title type="html">怀乡</title>
-    <link href="https://www.binwang.me/poetry.html#怀乡" rel="alternate" type="text/html" title="怀乡" />
-    <published>2022-10-22T00:00:00-04:00</published>
-    <updated>2022-10-22T00:00:00-04:00</updated>
-    <id>https://www.binwang.me/poetry.html#怀乡</id>
-    <content type="html" xml:base="https://www.binwang.me/poetry.html">
-      <![CDATA[<p>十月悲风起，长安一片尘。</p>
-
-<p>秋深木叶落，天晚日沉沦。</p>
-
-<p>旧史无新事，山河少故人。</p>
-
-<p>家国何处是，念此黯伤神。</p>]]>
-    </content>
-    <summary type="html">
-      <![CDATA[&lt;p&gt;十月悲风起，长安一片尘。&lt;/p&gt;
-
-&lt;p&gt;秋深木叶落，天晚日沉沦。&lt;/p&gt;
-
-&lt;p&gt;旧史无新事，山河少故人。&lt;/p&gt;
-
-&lt;p&gt;家国何处是，念此黯伤神。&lt;/p&gt;]]>
     </summary>
   </entry>
   
