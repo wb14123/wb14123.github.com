@@ -1,4 +1,34 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.3.3">Jekyll</generator><link href="https://www.binwang.me/feed.xml" rel="self" type="application/atom+xml" /><link href="https://www.binwang.me/" rel="alternate" type="text/html" /><updated>2026-11-01T17:57:10-05:00</updated><id>https://www.binwang.me/feed.xml</id><title type="html">Bin Wang - My Personal Blog</title><subtitle>This is my personal blog about computer science, technology and my life.</subtitle><entry><title type="html">Migrate Off Proton Mail</title><link href="https://www.binwang.me/2026-11-01-Migrate-Off-Proton-Mail.html" rel="alternate" type="text/html" title="Migrate Off Proton Mail" /><published>2026-11-01T00:00:00-04:00</published><updated>2026-11-01T00:00:00-04:00</updated><id>https://www.binwang.me/Migrate-Off-Proton-Mail</id><content type="html" xml:base="https://www.binwang.me/2026-11-01-Migrate-Off-Proton-Mail.html"><![CDATA[<h2 id="proton-mail-ignores-security">Proton Mail Ignores Security</h2>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.3.3">Jekyll</generator><link href="https://www.binwang.me/feed.xml" rel="self" type="application/atom+xml" /><link href="https://www.binwang.me/" rel="alternate" type="text/html" /><updated>2026-11-26T21:13:13-05:00</updated><id>https://www.binwang.me/feed.xml</id><title type="html">Bin Wang - My Personal Blog</title><subtitle>This is my personal blog about computer science, technology and my life.</subtitle><entry><title type="html">OpenGarden: A Tool to Open Walled Garden</title><link href="https://www.binwang.me/2026-11-26-OpenGarden-A-Tool-to-Open-Walled-Garden.html" rel="alternate" type="text/html" title="OpenGarden: A Tool to Open Walled Garden" /><published>2026-11-26T00:00:00-05:00</published><updated>2026-11-26T00:00:00-05:00</updated><id>https://www.binwang.me/OpenGarden:-A-Tool-to-Open-Walled-Garden</id><content type="html" xml:base="https://www.binwang.me/2026-11-26-OpenGarden-A-Tool-to-Open-Walled-Garden.html"><![CDATA[<p><em>OpenGarden source code is on <a href="https://github.com/wb14123/opengarden">Github</a></em>.</p>
+
+<h2 id="the-walled-garden">The Walled Garden</h2>
+
+<p>The Internet used to be open. Users contributed content to online platforms and were able to access it freely without logging in and with many different clients. It’s not like this anymore. Many platforms like Twitter started to enforce login. Platforms like Reddit closed the API and third party app access. Platforms like TikTok were not even open in any way at the beginning, and you are at the mercy of the algorithm.</p>
+
+<p>To fight back against the algorithm of those platforms, I built <a href="/2022-10-29-RSS-Brain-Yet-Another-RSS-Reader-With-More-Features.html">RSS Brain</a> to control my feed. However, with more and more platforms closing their doors to third party applications, it’s more and more difficult to have usable RSS feeds. I use <a href="https://github.com/DIYgod/RSSHub">RSSHub</a> for many of my feeds, but it’s less and less reliable, and the feed formats often have breaking changes. So I decided to develop my own tool to access the walled garden.</p>
+
+<p>It used to be a tedious job to write a parser for each website. Not anymore, with the help of AI, as long as there is a good foundation and framework. <a href="https://github.com/wb14123/opengarden">OpenGarden</a> is such a framework I built. I removed all the real website fetchers from the <a href="https://github.com/wb14123/opengarden">repo</a>, but it’s very easy to build them with the help of AI. You can follow the doc <a href="https://github.com/wb14123/opengarden#add-a-site-fetcher">here</a>.</p>
+
+<h2 id="how-opengarden-works">How OpenGarden Works</h2>
+
+<p>OpenGarden supports a few features: generate Atom feeds for a website, and get post details including the post content and comments. It does this with a real browser, and does not crawl aggressively. It behaves more like a real user.</p>
+
+<p>In OpenGarden’s admin page (started on a different port), you can configure multiple browser profiles to fetch different websites. For each profile, you can log in to your accounts so that it can see the feeds on that website.</p>
+
+<p>And with the logged in account’s feeds page, we don’t need to fetch aggressively: for each website, we just need to fetch this feeds page, parse the posts, and sort them into different RSS/Atom feeds. For example, it can fetch the Reddit homepage with your account logged in, and put each post into the proper subreddit, save them in the database, and serve them by subreddit when the Atom feed endpoint is requested. This fetch is only triggered when there is a request to the Atom feed endpoint, and a fetch is not needed if the content in the database is fresh enough. The generated Atom feeds can be used in any RSS client. It also exposes OPML, so that you can import all the Atom feeds that are fetched from the website. For example, with a Reddit account logged in, you can import all your subscribed subreddits into your RSS client.</p>
+
+<p>Since we don’t click into each of the posts, the generated feed may miss some detailed info. OpenGarden also exposes APIs to get the detailed content of a post, which is also fetched through the real browser. This fetch is on demand, only when the user wants to see the post details, so the behaviour is like a real user and wouldn’t add additional load to the target websites.</p>
+
+<h2 id="rss-brain-support">RSS Brain Support</h2>
+
+<p>The Atom feeds that OpenGarden generates can be used by any RSS client, but the post detail endpoints need support from the client. I added support to RSS Brain, the RSS client I built. The feature is in the <a href="https://github.com/wb14123/rss_brain_release/releases">latest release</a>.</p>
+
+<p>I’m very happy with the result. Before that, RSS Brain used another library I built called <a href="https://github.com/wb14123/somment">Somment</a> to fetch the comments from different websites. But it often got blocked. With OpenGarden, the fetch looks like a real user, so it has less chance to be blocked.</p>
+
+<h2 id="roadmap">Roadmap</h2>
+
+<p>There are some other features I want to implement. The main one is supporting fetching from Android apps, since many platforms don’t even provide a web version. But I don’t have a spare Android device or other ARM devices that can run an Android VM efficiently. So I may need to wait for a while to implement it.</p>
+
+<p>Another big one is to support video streaming so that I can just watch videos on my own client. But I haven’t researched enough to see if it can be implemented efficiently or not.</p>]]></content><author><name></name></author><category term="Internet" /><category term="OpenGarden" /><category term="RSS" /><category term="RSS Brain" /><category term="Digital Life" /><summary type="html"><![CDATA[OpenGarden source code is on Github.]]></summary></entry><entry><title type="html">Migrate Off Proton Mail</title><link href="https://www.binwang.me/2026-11-01-Migrate-Off-Proton-Mail.html" rel="alternate" type="text/html" title="Migrate Off Proton Mail" /><published>2026-11-01T00:00:00-04:00</published><updated>2026-11-01T00:00:00-04:00</updated><id>https://www.binwang.me/Migrate-Off-Proton-Mail</id><content type="html" xml:base="https://www.binwang.me/2026-11-01-Migrate-Off-Proton-Mail.html"><![CDATA[<h2 id="proton-mail-ignores-security">Proton Mail Ignores Security</h2>
 
 <p>A few days ago, there was a <a href="https://www.404media.co/protons-ceo-cancels-ai-re-interviews/">report from 404 Media</a> about some internal drama at <a href="https://proton.me/">Proton</a>. Proton’s main product is Proton Mail, an email service whose selling point is security and privacy. The report says Proton’s CEO pushed AI usage so hard that he wanted to “re-interview” all the employees about their AI usage and fire the ones that don’t meet the bar. And some other behaviours like insulting an engineer who wants to have enough time to properly test the code before releasing: the CEO called the engineer “bullshit” and “loser thinking” in a Slack channel. The “re-interview” plan backfired and the CEO eventually cancelled it, but he never apologised for it, just “acknowledged” it.</p>
 
@@ -1928,167 +1958,4 @@ max_connections: 500
 
 <p>Ideally, I still want to dig deeper into Patroni’s test since it’s a very popular PostgreSQL HA solution. The test above is only a carefully create scenario based on a known issue. Running larger scale tests with more combined failure scenarios may be able to find more failure modes. However, because of the fundamental PostgreSQL replication flaw described above and the effort needed to run the large scale tests, I may want to setup and test another solution first.</p>
 
-<p>The solution is what I had in mind even before I started Patroni’s Jepsen test, which is to set up replication with <a href="https://linbit.com/drbd/">DRBD</a>: instead of using PostgreSQL’s replication, DRBD replicates the whole disk instead. With modern hardware, the performance with replication overhead should be acceptable but it remains to be tested, along with the correctness of it.</p>]]></content><author><name></name></author><category term="database" /><category term="jepsen" /><category term="test" /><category term="distributed system" /><category term="consistency" /><category term="HA" /><summary type="html"><![CDATA[Note: code used in this article can be found on the Github repo jepsen-postgres-ha.]]></summary></entry><entry><title type="html">SBT Task to Build Frontend Components</title><link href="https://www.binwang.me/2024-09-13-SBT-Task-to-Build-Frontend-Components.html" rel="alternate" type="text/html" title="SBT Task to Build Frontend Components" /><published>2024-09-13T00:00:00-04:00</published><updated>2024-09-13T00:00:00-04:00</updated><id>https://www.binwang.me/SBT-Task-to-Build-Frontend-Components</id><content type="html" xml:base="https://www.binwang.me/2024-09-13-SBT-Task-to-Build-Frontend-Components.html"><![CDATA[<p>Even when writing a website using something other than Javascript to render content from the server, sometimes it’s inevitable to have some Javascript or CSS code. So managing Javascript dependencies and build packages is needed. The easiest way may be to just not use any tool: download all the dependency files into a directory and import them in the html file directly. That’s what I was doing for <a href="https://rssbrain.com">RSS Brain</a> before. But it gets messy pretty quickly and it’s hard to keep track of the dependencies. So it’s time for me to resolve the problem. Since the project is written in Scala, I’ll note down how I do it with Scala’s build tool SBT.</p>
-
-<h2 id="frontend-package-management-and-build">Frontend Package Management and Build</h2>
-
-<p>I put all the frontend related code into a separate sub-directory and treat it like a frontend project. This makes things much easier and less hacky. I use npm to manage the dependencies and use webpack to build it. Here is a simplified example of the code tree structure from my project <a href="https://github.com/wb14123/rss_brain_release">RSS Brain</a>:</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>▾ js/
-  ▾ css/
-      google-fonts.css
-      main.css
-      pico.jade.min.css
-  ▾ dist/
-      f20305dee9d396fea5c7.ttf
-      f5ef242406fdcf40a232.otf
-      main.css
-      main.js
-      main.js.LICENSE.txt
-  ▾ fonts/
-      google-material-icons-outlined.otf
-      google-material-icons.ttf
-  ▸ node_modules/
-  ▾ src/
-      boolean-checkbox.js
-      error-handler.js
-      global-htmx.js
-      index.js
-      match-id.js
-      popover-menu.js
-      register-service-worker.js
-      service-worker.js
-      set-theme.js
-      source-images.js
-    package-lock.json
-    package.json
-    readme.md
-    webpack.config.js
-▸ project/
-▸ src/
-  build.sbt
-  LICENSE.txt
-	readme.md
-</code></pre></div></div>
-
-<p>You can see other than the <code class="language-plaintext highlighter-rouge">js</code> directory, it’s a pretty standard structure for a Scala project managed by SBT.</p>
-
-<p>When you look into the <code class="language-plaintext highlighter-rouge">js</code> directory, it’s a frontend project managed by npm and built with webpack.</p>
-
-<p><code class="language-plaintext highlighter-rouge">js/src/index.js</code> bundles all the dependencies in node modules and local files. Here is an example:</p>
-
-<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// css</span>
-
-<span class="k">import</span> <span class="dl">'</span><span class="s1">somment/somment.css</span><span class="dl">'</span><span class="p">;</span>
-<span class="k">import</span> <span class="dl">'</span><span class="s1">lite-youtube-embed/src/lite-yt-embed.css</span><span class="dl">'</span><span class="p">;</span>
-<span class="k">import</span> <span class="dl">'</span><span class="s1">toastify-js/src/toastify.css</span><span class="dl">'</span><span class="p">;</span>
-<span class="k">import</span> <span class="dl">'</span><span class="s1">../css/google-fonts.css</span><span class="dl">'</span><span class="p">;</span>
-<span class="k">import</span> <span class="dl">'</span><span class="s1">../css/pico.jade.min.css</span><span class="dl">'</span><span class="p">;</span>
-<span class="k">import</span> <span class="dl">'</span><span class="s1">../css/main.css</span><span class="dl">'</span><span class="p">;</span>
-
-<span class="c1">// js</span>
-<span class="k">import</span> <span class="dl">'</span><span class="s1">./boolean-checkbox.js</span><span class="dl">'</span><span class="p">;</span>
-
-<span class="k">import</span> <span class="dl">'</span><span class="s1">htmx.org</span><span class="dl">'</span><span class="p">;</span>
-<span class="k">import</span> <span class="dl">'</span><span class="s1">./global-htmx.js</span><span class="dl">'</span><span class="p">;</span>
-
-<span class="k">import</span> <span class="nx">Alpine</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">alpinejs</span><span class="dl">'</span><span class="p">;</span>
-<span class="nb">window</span><span class="p">.</span><span class="nx">Alpine</span> <span class="o">=</span> <span class="nx">Alpine</span><span class="p">;</span>
-
-<span class="k">import</span> <span class="o">*</span> <span class="nx">as</span> <span class="nx">FloatingUIDOM</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">@floating-ui/dom</span><span class="dl">'</span><span class="p">;</span>
-<span class="nb">window</span><span class="p">.</span><span class="nx">FloatingUIDOM</span> <span class="o">=</span> <span class="nx">FloatingUIDOM</span><span class="p">;</span>
-
-<span class="k">import</span> <span class="dl">'</span><span class="s1">lite-youtube-embed</span><span class="dl">'</span><span class="p">;</span>
-<span class="k">import</span> <span class="dl">'</span><span class="s1">@splidejs/splide</span><span class="dl">'</span><span class="p">;</span>
-<span class="k">import</span> <span class="nx">Toastify</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">toastify-js</span><span class="dl">'</span><span class="p">;</span>
-<span class="nb">window</span><span class="p">.</span><span class="nx">Toastify</span> <span class="o">=</span> <span class="nx">Toastify</span><span class="p">;</span>
-
-<span class="k">import</span> <span class="nx">DOMPurify</span> <span class="k">from</span> <span class="dl">'</span><span class="s1">dompurify</span><span class="dl">'</span><span class="p">;</span>
-<span class="nb">window</span><span class="p">.</span><span class="nx">DOMPurify</span> <span class="o">=</span> <span class="nx">DOMPurify</span><span class="p">;</span>
-
-<span class="k">import</span> <span class="dl">'</span><span class="s1">imgs-html</span><span class="dl">'</span><span class="p">;</span>
-<span class="k">import</span> <span class="dl">'</span><span class="s1">somment</span><span class="dl">'</span><span class="p">;</span>
-
-<span class="k">import</span> <span class="dl">'</span><span class="s1">./error-handler.js</span><span class="dl">'</span><span class="p">;</span>
-<span class="k">import</span> <span class="dl">'</span><span class="s1">./popover-menu.js</span><span class="dl">'</span><span class="p">;</span>
-<span class="k">import</span> <span class="dl">'</span><span class="s1">./match-id.js</span><span class="dl">'</span><span class="p">;</span>
-<span class="k">import</span> <span class="dl">'</span><span class="s1">./set-theme.js</span><span class="dl">'</span><span class="p">;</span>
-<span class="k">import</span> <span class="dl">'</span><span class="s1">./source-images.js</span><span class="dl">'</span><span class="p">;</span>
-<span class="k">import</span> <span class="dl">'</span><span class="s1">./register-service-worker.js</span><span class="dl">'</span><span class="p">;</span>
-
-<span class="nx">Alpine</span><span class="p">.</span><span class="nf">start</span><span class="p">();</span>
-</code></pre></div></div>
-
-<p>Here is an example of <code class="language-plaintext highlighter-rouge">webpack.config.js</code>:</p>
-
-<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">const</span> <span class="nx">MiniCssExtractPlugin</span> <span class="o">=</span> <span class="nf">require</span><span class="p">(</span><span class="dl">"</span><span class="s2">mini-css-extract-plugin</span><span class="dl">"</span><span class="p">);</span>
-
-<span class="nx">module</span><span class="p">.</span><span class="nx">exports</span> <span class="o">=</span> <span class="p">{</span>
-  <span class="na">module</span><span class="p">:</span> <span class="p">{</span>
-    <span class="na">rules</span><span class="p">:</span> <span class="p">[</span>
-      <span class="p">{</span>
-        <span class="c1">// If you enable `experiments.css` or `experiments.futureDefaults`, please uncomment line below</span>
-        <span class="c1">// type: "javascript/auto",</span>
-        <span class="na">test</span><span class="p">:</span> <span class="sr">/</span><span class="se">\.(</span><span class="sr">sa|sc|c</span><span class="se">)</span><span class="sr">ss$/i</span><span class="p">,</span>
-        <span class="na">use</span><span class="p">:</span> <span class="p">[</span>
-          <span class="nx">MiniCssExtractPlugin</span><span class="p">.</span><span class="nx">loader</span><span class="p">,</span>
-          <span class="dl">"</span><span class="s2">css-loader</span><span class="dl">"</span><span class="p">,</span>
-          <span class="dl">"</span><span class="s2">postcss-loader</span><span class="dl">"</span><span class="p">,</span>
-        <span class="p">],</span>
-      <span class="p">},</span>
-    <span class="p">],</span>
-  <span class="p">},</span>
-  <span class="na">plugins</span><span class="p">:</span> <span class="p">[</span><span class="k">new</span> <span class="nc">MiniCssExtractPlugin</span><span class="p">()],</span>
-<span class="p">};</span>
-</code></pre></div></div>
-
-<p>Since this is more related to frontend tech and is very basic, I will not go too much into details. But the point is, when you run <code class="language-plaintext highlighter-rouge">npx webpack</code> under the <code class="language-plaintext highlighter-rouge">js</code> directory, it will build bundled files into <code class="language-plaintext highlighter-rouge">js/dist</code>. We will write a SBT task to trigger this command and copy the dist files into resources to package.</p>
-
-<h2 id="sbt-task-to-trigger-build-and-package-dist-files">SBT Task to Trigger Build and Package Dist Files</h2>
-
-<p>SBT is very flexible since you can basically write Scala code to define the tasks. Here we define the first task to install npm dependencies and trigger webpack build (in <code class="language-plaintext highlighter-rouge">build.sbt</code>):</p>
-
-<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">lazy</span> <span class="k">val</span> <span class="nv">webpack</span> <span class="k">=</span> <span class="n">taskKey</span><span class="o">[</span><span class="kt">Unit</span><span class="o">](</span><span class="s">"Run webpack in js directory"</span><span class="o">)</span>
-<span class="n">webpack</span> <span class="o">:=</span>  <span class="o">{</span>
-  <span class="k">val</span> <span class="nv">workDir</span> <span class="k">=</span> <span class="k">new</span> <span class="nc">File</span><span class="o">(</span><span class="s">"./js"</span><span class="o">)</span>
-  <span class="nc">Process</span><span class="o">(</span><span class="s">"npm"</span> <span class="o">::</span> <span class="s">"install"</span> <span class="o">::</span> <span class="nc">Nil</span><span class="o">,</span> <span class="n">workDir</span><span class="o">)</span> <span class="o">#&amp;&amp;</span> <span class="nc">Process</span><span class="o">(</span><span class="s">"npx"</span> <span class="o">::</span> <span class="s">"webpack"</span> <span class="o">::</span> <span class="nc">Nil</span><span class="o">,</span> <span class="n">workDir</span><span class="o">)</span> <span class="o">!</span>
-<span class="o">}</span>
-</code></pre></div></div>
-
-<p>It defines a task called <code class="language-plaintext highlighter-rouge">webpack</code>, so when you run <code class="language-plaintext highlighter-rouge">sbt webpack</code>, it will run <code class="language-plaintext highlighter-rouge">npm install &amp;&amp; npx webpack</code> under <code class="language-plaintext highlighter-rouge">js</code>.</p>
-
-<p>Then we define another task to copy all the dist files to generated resource directory:</p>
-
-<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">Compile</span> <span class="o">/</span> <span class="n">resourceGenerators</span> <span class="o">+=</span> <span class="nv">Def</span><span class="o">.</span><span class="py">task</span> <span class="o">{</span>
-  <span class="nv">webpack</span><span class="o">.</span><span class="py">value</span>
-  <span class="k">val</span> <span class="nv">file</span> <span class="k">=</span> <span class="o">(</span><span class="nc">Compile</span> <span class="o">/</span> <span class="n">resourceManaged</span><span class="o">).</span><span class="py">value</span> <span class="o">/</span> <span class="s">"webview"</span> <span class="o">/</span> <span class="s">"static"</span> <span class="o">/</span> <span class="s">"dist"</span>
-  <span class="nv">IO</span><span class="o">.</span><span class="py">copyDirectory</span><span class="o">(</span><span class="k">new</span> <span class="nc">File</span><span class="o">(</span><span class="s">"./js/dist"</span><span class="o">),</span> <span class="n">file</span><span class="o">,</span> <span class="n">overwrite</span> <span class="k">=</span> <span class="kc">true</span><span class="o">)</span>
-  <span class="nv">IO</span><span class="o">.</span><span class="py">listFiles</span><span class="o">(</span><span class="n">file</span><span class="o">).</span><span class="py">toSeq</span>
-<span class="o">}.</span><span class="py">taskValue</span>
-</code></pre></div></div>
-
-<p>Here we added some steps when SBT generates resource files: first we let it run the <code class="language-plaintext highlighter-rouge">webpack</code> task we defined above, then copy all the files under <code class="language-plaintext highlighter-rouge">js/dist</code> to <code class="language-plaintext highlighter-rouge">webview/static/dist</code> under generated resources. Here resources means Java resource files, like the files under <code class="language-plaintext highlighter-rouge">src/main/resources</code>, but auto-generated to <code class="language-plaintext highlighter-rouge">target/scala-2.13/resource_managed</code> and will be packaged together as resource files.</p>
-
-<p>So when you run <code class="language-plaintext highlighter-rouge">sbt package</code> here, the generated jar package will include all those files as resource files. For example, in my project, the generated jar package has these if you open it with vim (which can view zipped packages):</p>
-
-<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>81663 webview/static/dist/f20305dee9d396fea5c7.ttf
-81664 webview/static/dist/f5ef242406fdcf40a232.otf
-81665 webview/static/dist/main.css
-81666 webview/static/dist/main.js
-81667 webview/static/dist/main.js.LICENSE.txt
-</code></pre></div></div>
-
-<h2 id="serve-resource-files-in-http-server">Serve Resource Files in Http Server</h2>
-
-<p>Now you can serve the files under <code class="language-plaintext highlighter-rouge">webview/static/dist</code> with your web server. Different web servers or frameworks do it differently. Here is an example of http4s:</p>
-
-<div class="language-scala highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// include the following route into the http4s web server</span>
-<span class="c1">// IMPORTANT: every resource file under `/webview` will be publicly accessible</span>
-<span class="k">val</span> <span class="nv">assetsRoutes</span> <span class="k">=</span> <span class="n">resourceServiceBuilder</span><span class="o">[</span><span class="kt">IO</span><span class="o">](</span><span class="s">"/webview"</span><span class="o">).</span><span class="py">toRoutes</span>
-</code></pre></div></div>
-
-<p>Then you can use them in HTML:</p>
-
-<div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;link</span> <span class="na">rel=</span><span class="s">"stylesheet"</span> <span class="na">href=</span><span class="s">"/static/dist/main.css"</span><span class="nt">&gt;</span>
-<span class="nt">&lt;script </span><span class="na">src=</span><span class="s">"/static/dist/main.js"</span> <span class="na">defer=</span><span class="s">"defer"</span><span class="nt">&gt;&lt;/script&gt;</span>
-</code></pre></div></div>]]></content><author><name></name></author><category term="Scala" /><category term="SBT" /><category term="Javascript" /><category term="CSS" /><category term="frontend" /><category term="webpack" /><category term="npm" /><summary type="html"><![CDATA[Even when writing a website using something other than Javascript to render content from the server, sometimes it’s inevitable to have some Javascript or CSS code. So managing Javascript dependencies and build packages is needed. The easiest way may be to just not use any tool: download all the dependency files into a directory and import them in the html file directly. That’s what I was doing for RSS Brain before. But it gets messy pretty quickly and it’s hard to keep track of the dependencies. So it’s time for me to resolve the problem. Since the project is written in Scala, I’ll note down how I do it with Scala’s build tool SBT.]]></summary></entry></feed>
+<p>The solution is what I had in mind even before I started Patroni’s Jepsen test, which is to set up replication with <a href="https://linbit.com/drbd/">DRBD</a>: instead of using PostgreSQL’s replication, DRBD replicates the whole disk instead. With modern hardware, the performance with replication overhead should be acceptable but it remains to be tested, along with the correctness of it.</p>]]></content><author><name></name></author><category term="database" /><category term="jepsen" /><category term="test" /><category term="distributed system" /><category term="consistency" /><category term="HA" /><summary type="html"><![CDATA[Note: code used in this article can be found on the Github repo jepsen-postgres-ha.]]></summary></entry></feed>
