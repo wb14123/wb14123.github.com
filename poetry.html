@@ -4365,22 +4365,17 @@
 
   document.addEventListener("DOMContentLoaded", function(event) {
 
-    if (isIndexPage) {
-      var targetHref = new URL(document.referrer).pathname;
-      console.log(targetHref);
+    if (isIndexPage && indexMenu && document.referrer) {
+      const targetHref = new URL(document.referrer).pathname;
 
-      document.querySelectorAll('a').forEach(function(anchorTag) {
-        // Check if the href attribute matches the targetHref
-        if (targetHref != "/" && anchorTag.getAttribute('href') === targetHref) {
-           var newDiv = document.createElement('div');
-           newDiv.classList.add('index-selected');
-           // Copy the content of the <a> tag to the new <div>
-           newDiv.innerHTML = anchorTag.innerHTML;
-           // Replace the <a> tag with the new <div> element
-           anchorTag.parentNode.replaceChild(newDiv, anchorTag);
+      indexMenu.querySelectorAll('.index-post > a').forEach(function(anchorTag) {
+        if (targetHref !== "/" && anchorTag.getAttribute('href') === targetHref) {
+          const newDiv = document.createElement('div');
+          newDiv.classList.add('index-selected');
+          newDiv.innerHTML = anchorTag.innerHTML;
+          anchorTag.parentNode.replaceChild(newDiv, anchorTag);
         }
       });
-
     }
 
 
@@ -4457,7 +4452,7 @@
   
   
   <div class="poetry">
-    <h2>冬日接女儿放学二首</h2>
+    <h2 id="poem-aa421ec6f03fca2e">冬日接女儿放学二首</h2>
     <div class="poetry_date">12 Dec 2026</div>
     <p>其一</p>
 
@@ -4489,7 +4484,7 @@
   </div>
   
   <div class="poetry">
-    <h2>秋日公园</h2>
+    <h2 id="poem-47bac4b19d252619">秋日公园</h2>
     <div class="poetry_date">22 Oct 2026</div>
     <p>天高无片云，明光移四时。</p>
 
@@ -4508,7 +4503,7 @@
   </div>
   
   <div class="poetry">
-    <h2>深夜杂句</h2>
+    <h2 id="poem-bd43294f2cf73783">深夜杂句</h2>
     <div class="poetry_date">22 Oct 2026</div>
     <p>手中三尺剑，柴米费心思。</p>
 
@@ -4518,7 +4513,7 @@
   </div>
   
   <div class="poetry">
-    <h2>夏夜有雨</h2>
+    <h2 id="poem-4153f0fb9e3935c1">夏夜有雨</h2>
     <div class="poetry_date">18 Jun 2026</div>
     <p>近来身有恙，苦夏煎肝肠。</p>
 
@@ -4544,7 +4539,7 @@
   </div>
   
   <div class="poetry">
-    <h2>春雨</h2>
+    <h2 id="poem-1edf1e921fc40661">春雨</h2>
     <div class="poetry_date">03 May 2026</div>
     <p>春来雨后天未晴，</p>
 
@@ -4558,7 +4553,7 @@
   </div>
   
   <div class="poetry">
-    <h2>乙巳回顾</h2>
+    <h2 id="poem-9bccf13b4801843a">乙巳回顾</h2>
     <div class="poetry_date">21 Jan 2026</div>
     <p>冬来大雪纷纷落，猎猎风声扰我眠。</p>
 
@@ -4572,7 +4567,7 @@
   </div>
   
   <div class="poetry">
-    <h2>秋雨读闲书</h2>
+    <h2 id="poem-d82870fe7121a71d">秋雨读闲书</h2>
     <div class="poetry_date">01 Oct 2025</div>
     <p>小筑落秋雨，</p>
 
@@ -4591,7 +4586,7 @@
   </div>
   
   <div class="poetry">
-    <h2>搬家</h2>
+    <h2 id="poem-32affff024daa538">搬家</h2>
     <div class="poetry_date">11 Sep 2025</div>
     <p>回望来路几万里，</p>
 
@@ -4610,7 +4605,7 @@
   </div>
   
   <div class="poetry">
-    <h2>悟道</h2>
+    <h2 id="poem-78e37050afdc0e6f">悟道</h2>
     <div class="poetry_date">18 Jul 2025</div>
     <p>深夜明烛照草堂，</p>
 
@@ -4629,7 +4624,7 @@
   </div>
   
   <div class="poetry">
-    <h2>夏夜</h2>
+    <h2 id="poem-fc4919c293a698b2">夏夜</h2>
     <div class="poetry_date">30 Jun 2025</div>
     <p>仲夏如钩月，</p>
 
@@ -4648,7 +4643,7 @@
   </div>
   
   <div class="poetry">
-    <h2>菩萨蛮二首</h2>
+    <h2 id="poem-323c25b35aee4fa3">菩萨蛮二首</h2>
     <div class="poetry_date">26 Jun 2025</div>
     <p>其一</p>
 
@@ -4705,7 +4700,7 @@
   </div>
   
   <div class="poetry">
-    <h2>木兰花（暮春长街）</h2>
+    <h2 id="poem-c1e2ba2a670cee5a">木兰花（暮春长街）</h2>
     <div class="poetry_date">30 May 2025</div>
     <p>华灯初照长街晚，</p>
 
@@ -4734,7 +4729,7 @@
   </div>
   
   <div class="poetry">
-    <h2>春日有感</h2>
+    <h2 id="poem-20f639358f089153">春日有感</h2>
     <div class="poetry_date">20 May 2025</div>
     <p>北国冬日久，五月尚微凉。</p>
 
@@ -4753,7 +4748,7 @@
   </div>
   
   <div class="poetry">
-    <h2>归国有感</h2>
+    <h2 id="poem-3bee7af7fe81a7c7">归国有感</h2>
     <div class="poetry_date">07 Jan 2025</div>
     <p>万里奔波苦，</p>
 
@@ -4767,7 +4762,7 @@
   </div>
   
   <div class="poetry">
-    <h2>故乡</h2>
+    <h2 id="poem-d39f86881bc360d6">故乡</h2>
     <div class="poetry_date">30 Dec 2024</div>
     <p>白驹过隙掌中沙，</p>
 
@@ -4786,7 +4781,7 @@
   </div>
   
   <div class="poetry">
-    <h2>公园漫步</h2>
+    <h2 id="poem-c5373bc8420816e5">公园漫步</h2>
     <div class="poetry_date">21 Oct 2024</div>
     <p>晨起步阡陌，清秋气转凉。</p>
 
@@ -4800,7 +4795,7 @@
   </div>
   
   <div class="poetry">
-    <h2>夏夜雨初住</h2>
+    <h2 id="poem-780ab766e9c3c7f2">夏夜雨初住</h2>
     <div class="poetry_date">16 Jul 2024</div>
     <p>夏夜雨初住，平湖汇百川。</p>
 
@@ -4819,7 +4814,7 @@
   </div>
   
   <div class="poetry">
-    <h2>杂诗</h2>
+    <h2 id="poem-76f93efeb04b0462">杂诗</h2>
     <div class="poetry_date">07 Nov 2023</div>
     <p>十载修得屠龙术，</p>
 
@@ -4833,7 +4828,7 @@
   </div>
   
   <div class="poetry">
-    <h2>挽联</h2>
+    <h2 id="poem-d6b79d08a5221ea8">挽联</h2>
     <div class="poetry_date">27 Oct 2023</div>
     <p>昏君下难为贤相，</p>
 
@@ -4843,7 +4838,7 @@
   </div>
   
   <div class="poetry">
-    <h2>海外</h2>
+    <h2 id="poem-78d5547e03d37e71">海外</h2>
     <div class="poetry_date">21 Apr 2023</div>
     <p>夜深云淡淡，花晚月朦朦。</p>
 
@@ -4853,7 +4848,7 @@
   </div>
   
   <div class="poetry">
-    <h2>眼儿媚</h2>
+    <h2 id="poem-93404643334ef404">眼儿媚</h2>
     <div class="poetry_date">05 Mar 2023</div>
     <p>海水连天客纷纷，</p>
 
@@ -4873,7 +4868,7 @@
   </div>
   
   <div class="poetry">
-    <h2>大雪</h2>
+    <h2 id="poem-994f6952098b99d6">大雪</h2>
     <div class="poetry_date">23 Nov 2022</div>
     <p>冬来风雪绕庐，</p>
 
@@ -4887,7 +4882,7 @@
   </div>
   
   <div class="poetry">
-    <h2>怀乡</h2>
+    <h2 id="poem-2b6879233c534b61">怀乡</h2>
     <div class="poetry_date">22 Oct 2022</div>
     <p>十月悲风起，长安一片尘。</p>
 
@@ -4907,7 +4902,7 @@
   </div>
   
   <div class="poetry">
-    <h2>琵琶</h2>
+    <h2 id="poem-0f1bfec569dcc6e9">琵琶</h2>
     <div class="poetry_date">22 Sep 2022</div>
     <p>吴宫旧苑尽青松，旧苑佳人望晚峰。</p>
 
@@ -4926,7 +4921,7 @@
   </div>
   
   <div class="poetry">
-    <h2>去国</h2>
+    <h2 id="poem-12280dcaa91308f1">去国</h2>
     <div class="poetry_date">24 Aug 2022</div>
     <p>长歌离故土，明月照山川。</p>
 
@@ -4945,7 +4940,7 @@
   </div>
   
   <div class="poetry">
-    <h2>挽联</h2>
+    <h2 id="poem-000527a2ca7e43e8">挽联</h2>
     <div class="poetry_date">31 Jan 2022</div>
     <p>斯人已去，尚有音容传百味。</p>
 
@@ -4960,7 +4955,7 @@
   </div>
   
   <div class="poetry">
-    <h2>秋日杂诗</h2>
+    <h2 id="poem-9f3070e38177fe22">秋日杂诗</h2>
     <div class="poetry_date">26 Oct 2021</div>
     <p>秋风瑟瑟雨潇潇，鸿雁南飞木叶凋。</p>
 
@@ -4974,7 +4969,7 @@
   </div>
   
   <div class="poetry">
-    <h2>夏日杂感</h2>
+    <h2 id="poem-93ee1c0191e79ba0">夏日杂感</h2>
     <div class="poetry_date">24 Jun 2021</div>
     <p>夜来明月上高楼，我亦随之望九州。</p>
 
@@ -4993,7 +4988,7 @@
   </div>
   
   <div class="poetry">
-    <h2>冬日</h2>
+    <h2 id="poem-73aeecc76025e061">冬日</h2>
     <div class="poetry_date">28 Jan 2021</div>
     <p>喷薄的热气，</p>
 
@@ -5005,7 +5000,7 @@
   </div>
   
   <div class="poetry">
-    <h2>登楼</h2>
+    <h2 id="poem-3c3b02d40574b387">登楼</h2>
     <div class="poetry_date">28 Nov 2020</div>
     <p>人在天涯远，</p>
 
@@ -5019,7 +5014,7 @@
   </div>
   
   <div class="poetry">
-    <h2>夜中独坐</h2>
+    <h2 id="poem-7e790044c4784fba">夜中独坐</h2>
     <div class="poetry_date">10 Nov 2018</div>
     <p>独坐空堂月已西，</p>
 
@@ -5033,7 +5028,7 @@
   </div>
   
   <div class="poetry">
-    <h2>送友人离京</h2>
+    <h2 id="poem-e78370132847ca76">送友人离京</h2>
     <div class="poetry_date">08 Oct 2018</div>
     <p>才自故乡返帝京，</p>
 
@@ -5052,7 +5047,7 @@
   </div>
   
   <div class="poetry">
-    <h2>画堂春</h2>
+    <h2 id="poem-698d5f732ce40ef0">画堂春</h2>
     <div class="poetry_date">05 Aug 2018</div>
     <p>当年意气贯长虹，</p>
 
@@ -5076,7 +5071,7 @@
   </div>
   
   <div class="poetry">
-    <h2>忆江南</h2>
+    <h2 id="poem-40dbe491c14ec54e">忆江南</h2>
     <div class="poetry_date">08 Jul 2018</div>
     <p>氤氲雨，绿草漾青波。</p>
 
@@ -5090,7 +5085,7 @@
   </div>
   
   <div class="poetry">
-    <h2>杂诗</h2>
+    <h2 id="poem-21743a36b7e33ecb">杂诗</h2>
     <div class="poetry_date">26 Jun 2018</div>
     <p>游历异国返故乡，常闻时事多感伤。</p>
 
@@ -5104,7 +5099,7 @@
   </div>
   
   <div class="poetry">
-    <h2>卜算子（初夏）</h2>
+    <h2 id="poem-bc1ffd81d1d9f322">卜算子（初夏）</h2>
     <div class="poetry_date">23 May 2018</div>
     <p>又是逢初夏，</p>
 
@@ -5128,7 +5123,7 @@
   </div>
   
   <div class="poetry">
-    <h2>长歌</h2>
+    <h2 id="poem-886a5bcc98217699">长歌</h2>
     <div class="poetry_date">19 May 2018</div>
     <p>江湖独行路漫漫，幸有长剑与长歌。</p>
 
@@ -5142,7 +5137,7 @@
   </div>
   
   <div class="poetry">
-    <h2>京中杂句</h2>
+    <h2 id="poem-afd50e775df7b2be">京中杂句</h2>
     <div class="poetry_date">17 Mar 2018</div>
     <p>京城一夜风吹雪，</p>
 
@@ -5152,7 +5147,7 @@
   </div>
   
   <div class="poetry">
-    <h2>怀古</h2>
+    <h2 id="poem-e04dce93be37b062">怀古</h2>
     <div class="poetry_date">11 Mar 2018</div>
     <p>静夜无眠思故国，</p>
 
@@ -5166,7 +5161,7 @@
   </div>
   
   <div class="poetry">
-    <h2>无题</h2>
+    <h2 id="poem-5e3597a348d98214">无题</h2>
     <div class="poetry_date">17 Jul 2017</div>
     <p>别来岁月皆如沙，</p>
 
@@ -5180,7 +5175,7 @@
   </div>
   
   <div class="poetry">
-    <h2>无题</h2>
+    <h2 id="poem-f8ec1b684a0b0624">无题</h2>
     <div class="poetry_date">19 Dec 2016</div>
     <p>日暮黄昏游旧地，</p>
 
@@ -5192,7 +5187,7 @@
   </div>
   
   <div class="poetry">
-    <h2>中元节杂句</h2>
+    <h2 id="poem-999ec38b5fb64d01">中元节杂句</h2>
     <div class="poetry_date">18 Aug 2016</div>
     <p>暮霭之中飞冷雨，</p>
 
@@ -5202,7 +5197,7 @@
   </div>
   
   <div class="poetry">
-    <h2>离别</h2>
+    <h2 id="poem-d5c489cf87d961e2">离别</h2>
     <div class="poetry_date">14 Jul 2016</div>
     <p>华灯已上夜如冰，睹物思人心不宁。</p>
 
@@ -5216,7 +5211,7 @@
   </div>
   
   <div class="poetry">
-    <h2>夜中牙疼二首</h2>
+    <h2 id="poem-4a81257eb6ad5713">夜中牙疼二首</h2>
     <div class="poetry_date">01 May 2016</div>
     <p>其一</p>
 
@@ -5244,7 +5239,7 @@
   </div>
   
   <div class="poetry">
-    <h2>无题</h2>
+    <h2 id="poem-e2f80acdcbfb78a9">无题</h2>
     <div class="poetry_date">01 Apr 2016</div>
     <p>杨花三月飞旧事，</p>
 
@@ -5258,7 +5253,7 @@
   </div>
   
   <div class="poetry">
-    <h2>无题</h2>
+    <h2 id="poem-e1505b1acb6867fc">无题</h2>
     <div class="poetry_date">01 Apr 2016</div>
     <p>花初尽，鸟飞鸣。</p>
 
@@ -5272,7 +5267,7 @@
   </div>
   
   <div class="poetry">
-    <h2>西江月</h2>
+    <h2 id="poem-b18087de93958fbd">西江月</h2>
     <div class="poetry_date">14 Feb 2016</div>
     <p>千里风霜常历，</p>
 
@@ -5296,7 +5291,7 @@
   </div>
   
   <div class="poetry">
-    <h2>雨后杂句</h2>
+    <h2 id="poem-0062a5f7df4d4631">雨后杂句</h2>
     <div class="poetry_date">01 Jul 2015</div>
     <p>壮哉天公挥笔墨，</p>
 
@@ -5306,7 +5301,7 @@
   </div>
   
   <div class="poetry">
-    <h2>杂句</h2>
+    <h2 id="poem-e04e7c69516f7154">杂句</h2>
     <div class="poetry_date">02 Apr 2015</div>
     <p>云如远山遮落日，</p>
 
@@ -5316,7 +5311,7 @@
   </div>
   
   <div class="poetry">
-    <h2>无题</h2>
+    <h2 id="poem-79f4fe7a296b25f1">无题</h2>
     <div class="poetry_date">04 Aug 2014</div>
     <p>当年参禅伴古丘，</p>
 
@@ -5330,7 +5325,7 @@
   </div>
   
   <div class="poetry">
-    <h2>伤春</h2>
+    <h2 id="poem-7126b0ae327233c2">伤春</h2>
     <div class="poetry_date">03 Jul 2014</div>
     <p>风雨飘摇催朱颜，</p>
 
@@ -5344,7 +5339,7 @@
   </div>
   
   <div class="poetry">
-    <h2>伤春</h2>
+    <h2 id="poem-6995acf776b5c69b">伤春</h2>
     <div class="poetry_date">25 Jun 2014</div>
     <p>人生苦漂泊，</p>
 
@@ -5358,7 +5353,7 @@
   </div>
   
   <div class="poetry">
-    <h2>无题</h2>
+    <h2 id="poem-6fdd3d0d543bb2d1">无题</h2>
     <div class="poetry_date">15 Sep 2013</div>
     <p>少时好李白，</p>
 
@@ -5372,7 +5367,7 @@
   </div>
   
   <div class="poetry">
-    <h2>小池塘</h2>
+    <h2 id="poem-119e7cbe64b585de">小池塘</h2>
     <div class="poetry_date">15 Aug 2013</div>
     <p>闲风翻乱几册书，</p>
 
@@ -5386,7 +5381,7 @@
   </div>
   
   <div class="poetry">
-    <h2>毕业赠友人</h2>
+    <h2 id="poem-57fa142edb4dde5c">毕业赠友人</h2>
     <div class="poetry_date">29 May 2013</div>
     <p>浊酒一杯今远行，</p>
 
@@ -5405,7 +5400,7 @@
   </div>
   
   <div class="poetry">
-    <h2>忆去年此时</h2>
+    <h2 id="poem-7a766703026aa6fe">忆去年此时</h2>
     <div class="poetry_date">10 May 2013</div>
     <p>长空烈日暑气蒸，</p>
 
@@ -5424,7 +5419,7 @@
   </div>
   
   <div class="poetry">
-    <h2>回校有感</h2>
+    <h2 id="poem-e0a2ff48bdc000ff">回校有感</h2>
     <div class="poetry_date">10 May 2013</div>
     <p>江湖一载落魄行，</p>
 
@@ -5443,7 +5438,7 @@
   </div>
   
   <div class="poetry">
-    <h2>剑气</h2>
+    <h2 id="poem-a05f6e3d33495cc2">剑气</h2>
     <div class="poetry_date">27 Apr 2013</div>
     <p>梦里常遇江湖事，</p>
 
@@ -5462,7 +5457,7 @@
   </div>
   
   <div class="poetry">
-    <h2>杂句</h2>
+    <h2 id="poem-264220e0fdc2b3d8">杂句</h2>
     <div class="poetry_date">18 Apr 2013</div>
     <p>一湾春水小池塘，</p>
 
@@ -5472,7 +5467,7 @@
   </div>
   
   <div class="poetry">
-    <h2>杂句</h2>
+    <h2 id="poem-8847c0b2dccb8021">杂句</h2>
     <div class="poetry_date">14 Mar 2013</div>
     <p>人间烟火何足醉，</p>
 
@@ -5482,7 +5477,7 @@
   </div>
   
   <div class="poetry">
-    <h2>杂句</h2>
+    <h2 id="poem-cde6f71a381147ce">杂句</h2>
     <div class="poetry_date">15 Jan 2013</div>
     <p>一弯新月血如钩</p>
 
@@ -5490,7 +5485,7 @@
   </div>
   
   <div class="poetry">
-    <h2>杂句</h2>
+    <h2 id="poem-0737d8a15bbb2887">杂句</h2>
     <div class="poetry_date">03 Jan 2013</div>
     <p>虽非英雄亦寂寞，</p>
 
@@ -5500,7 +5495,7 @@
   </div>
   
   <div class="poetry">
-    <h2>返京</h2>
+    <h2 id="poem-f97b431f1ebf969a">返京</h2>
     <div class="poetry_date">14 Nov 2012</div>
     <p>挥手离别处，</p>
 
@@ -5514,7 +5509,7 @@
   </div>
   
   <div class="poetry">
-    <h2>杂句</h2>
+    <h2 id="poem-958180a71a06473e">杂句</h2>
     <div class="poetry_date">22 Oct 2012</div>
     <p>身在灯火繁华处，</p>
 
@@ -5524,7 +5519,7 @@
   </div>
   
   <div class="poetry">
-    <h2>重逢杂句</h2>
+    <h2 id="poem-b80cba5bb18e3e5e">重逢杂句</h2>
     <div class="poetry_date">07 Sep 2012</div>
     <p>我自别来无多变，</p>
 
@@ -5534,7 +5529,7 @@
   </div>
   
   <div class="poetry">
-    <h2>赠友人</h2>
+    <h2 id="poem-24059cdb471f8e2e">赠友人</h2>
     <div class="poetry_date">07 Aug 2012</div>
     <p>劝君莫问来时路，</p>
 
@@ -5553,7 +5548,7 @@
   </div>
   
   <div class="poetry">
-    <h2>怀古</h2>
+    <h2 id="poem-f9dcb4017cf93f42">怀古</h2>
     <div class="poetry_date">02 Aug 2012</div>
     <p>长风浩荡临高墙，</p>
 
@@ -5567,7 +5562,7 @@
   </div>
   
   <div class="poetry">
-    <h2>杂句赠友人</h2>
+    <h2 id="poem-89ab211ff4eae82d">杂句赠友人</h2>
     <div class="poetry_date">19 Jul 2012</div>
     <p>凭窗而坐思高远，</p>
 
@@ -5577,7 +5572,7 @@
   </div>
   
   <div class="poetry">
-    <h2>咏布道台</h2>
+    <h2 id="poem-5705edc368f560c2">咏布道台</h2>
     <div class="poetry_date">31 May 2012</div>
     <p>昔日曾闻封神榜，</p>
 
@@ -5596,7 +5591,7 @@
   </div>
   
   <div class="poetry">
-    <h2>采桑子（痛饮）</h2>
+    <h2 id="poem-3ac5858ed932b747">采桑子（痛饮）</h2>
     <div class="poetry_date">13 May 2012</div>
     <p>平生最喜猖狂事，</p>
 
@@ -5620,7 +5615,7 @@
   </div>
   
   <div class="poetry">
-    <h2>微雨</h2>
+    <h2 id="poem-35d1e695124de077">微雨</h2>
     <div class="poetry_date">02 May 2012</div>
     <p>微雨从天落，</p>
 
@@ -5634,7 +5629,7 @@
   </div>
   
   <div class="poetry">
-    <h2>杂句</h2>
+    <h2 id="poem-2146c870bfa13aa2">杂句</h2>
     <div class="poetry_date">01 May 2012</div>
     <p>红尘一梦多寂寥，</p>
 
@@ -5644,7 +5639,7 @@
   </div>
   
   <div class="poetry">
-    <h2>答友人</h2>
+    <h2 id="poem-aa7594f00c792947">答友人</h2>
     <div class="poetry_date">23 Apr 2012</div>
     <p>仗剑大江北，</p>
 
@@ -5658,7 +5653,7 @@
   </div>
   
   <div class="poetry">
-    <h2>杂句</h2>
+    <h2 id="poem-5907b50cfcf12f69">杂句</h2>
     <div class="poetry_date">26 Jan 2012</div>
     <p>天青青兮野茫茫，</p>
 
@@ -5668,7 +5663,7 @@
   </div>
   
   <div class="poetry">
-    <h2>冬日北京郊区</h2>
+    <h2 id="poem-58b41346041bf654">冬日北京郊区</h2>
     <div class="poetry_date">29 Nov 2011</div>
     <p>白日寒风烈，</p>
 
@@ -5683,7 +5678,7 @@
   </div>
   
   <div class="poetry">
-    <h2>杂句</h2>
+    <h2 id="poem-d9ddf1fa81e00ef2">杂句</h2>
     <div class="poetry_date">13 Nov 2011</div>
     <p>一抹圆月酒一杯，</p>
 
@@ -5693,7 +5688,7 @@
   </div>
   
   <div class="poetry">
-    <h2>天宫</h2>
+    <h2 id="poem-69be9cc743a7530d">天宫</h2>
     <div class="poetry_date">29 Sep 2011</div>
     <p>与君话天下，谈笑山林中。</p>
 
@@ -5712,7 +5707,7 @@
   </div>
   
   <div class="poetry">
-    <h2>梦</h2>
+    <h2 id="poem-450d4eddc3258df2">梦</h2>
     <div class="poetry_date">21 Sep 2011</div>
     <p>惊醒处，昨日梦千年。</p>
 
@@ -5726,7 +5721,7 @@
   </div>
   
   <div class="poetry">
-    <h2>千年</h2>
+    <h2 id="poem-bce8cd17ea781ed2">千年</h2>
     <div class="poetry_date">21 Sep 2011</div>
     <p>千年若叹，百岁如流。</p>
 
@@ -5740,7 +5735,7 @@
   </div>
   
   <div class="poetry">
-    <h2>长夜</h2>
+    <h2 id="poem-51e1330f5a6de87a">长夜</h2>
     <div class="poetry_date">29 Aug 2011</div>
     <p>问君何叹息，唯恨欢娱短。</p>
 
@@ -5750,7 +5745,7 @@
   </div>
   
   <div class="poetry">
-    <h2>杂句</h2>
+    <h2 id="poem-039f61106c5b1b55">杂句</h2>
     <div class="poetry_date">18 Aug 2011</div>
     <p>琴瑟相和看流年，</p>
 
@@ -5760,7 +5755,7 @@
   </div>
   
   <div class="poetry">
-    <h2>杂句</h2>
+    <h2 id="poem-5e83c330cc1ea5f3">杂句</h2>
     <div class="poetry_date">17 Aug 2011</div>
     <p>人生若寄，明月流光。</p>
 
@@ -5770,7 +5765,7 @@
   </div>
   
   <div class="poetry">
-    <h2>明月夜</h2>
+    <h2 id="poem-29779651ccaa0ae1">明月夜</h2>
     <div class="poetry_date">15 Aug 2011</div>
     <p>朗朗明月夜，弹剑引高歌。</p>
 
@@ -5784,7 +5779,7 @@
   </div>
   
   <div class="poetry">
-    <h2>无题</h2>
+    <h2 id="poem-fcdbab786931abc3">无题</h2>
     <div class="poetry_date">06 Aug 2011</div>
     <p>一副肝肠不需断，</p>
 
@@ -5798,7 +5793,7 @@
   </div>
   
   <div class="poetry">
-    <h2>重逢</h2>
+    <h2 id="poem-9317350f690a4dc5">重逢</h2>
     <div class="poetry_date">09 Jul 2011</div>
     <p>怅倚栏杆百转愁，</p>
 
@@ -5812,7 +5807,7 @@
   </div>
   
   <div class="poetry">
-    <h2>浣溪沙（夏日节庆）</h2>
+    <h2 id="poem-fb79a418afa8b11a">浣溪沙（夏日节庆）</h2>
     <div class="poetry_date">04 Jul 2011</div>
     <p>且问何人伴我游，</p>
 
@@ -5837,7 +5832,7 @@
   </div>
   
   <div class="poetry">
-    <h2>拟求仙诗</h2>
+    <h2 id="poem-dfb314a82883391f">拟求仙诗</h2>
     <div class="poetry_date">17 Jun 2011</div>
     <p>问君何时学长生，</p>
 
@@ -5851,7 +5846,7 @@
   </div>
   
   <div class="poetry">
-    <h2>无题</h2>
+    <h2 id="poem-dc164e75eeb482a0">无题</h2>
     <div class="poetry_date">08 Jun 2011</div>
     <p>荡长风兮贯长空，</p>
 
@@ -5867,7 +5862,7 @@
   </div>
   
   <div class="poetry">
-    <h2>朝中措（忆高考）</h2>
+    <h2 id="poem-32aa3dac74b5bbf7">朝中措（忆高考）</h2>
     <div class="poetry_date">07 Jun 2011</div>
     <p>曾经年少梦轻狂，</p>
 
@@ -5899,7 +5894,7 @@
   </div>
   
   <div class="poetry">
-    <h2>杂句</h2>
+    <h2 id="poem-cbf6a2f19f3edbe2">杂句</h2>
     <div class="poetry_date">11 May 2011</div>
     <p>醉卧清风空度日，</p>
 
@@ -5909,7 +5904,7 @@
   </div>
   
   <div class="poetry">
-    <h2>答友人</h2>
+    <h2 id="poem-211547307896db9c">答友人</h2>
     <div class="poetry_date">01 May 2011</div>
     <p>人生天地间，</p>
 
@@ -5929,7 +5924,7 @@
   </div>
   
   <div class="poetry">
-    <h2>高中毕业有感</h2>
+    <h2 id="poem-fb4fcc7286ed0bc0">高中毕业有感</h2>
     <div class="poetry_date">01 Jul 2009</div>
     <p>白驹越，韶光流，</p>
 
@@ -5943,7 +5938,7 @@
   </div>
   
   <div class="poetry">
-    <h2>暮春</h2>
+    <h2 id="poem-4751751e06202708">暮春</h2>
     <div class="poetry_date">01 May 2009</div>
     <p>青春凭谁问，我今已彷徨。</p>
 
@@ -5965,7 +5960,7 @@
   </div>
   
   <div class="poetry">
-    <h2>江城子</h2>
+    <h2 id="poem-3b1ce53089edd4e8">江城子</h2>
     <div class="poetry_date">01 Aug 2007</div>
     <p>当年碧草何芬芳，</p>
 

@@ -4365,22 +4365,17 @@
 
   document.addEventListener("DOMContentLoaded", function(event) {
 
-    if (isIndexPage) {
-      var targetHref = new URL(document.referrer).pathname;
-      console.log(targetHref);
+    if (isIndexPage && indexMenu && document.referrer) {
+      const targetHref = new URL(document.referrer).pathname;
 
-      document.querySelectorAll('a').forEach(function(anchorTag) {
-        // Check if the href attribute matches the targetHref
-        if (targetHref != "/" && anchorTag.getAttribute('href') === targetHref) {
-           var newDiv = document.createElement('div');
-           newDiv.classList.add('index-selected');
-           // Copy the content of the <a> tag to the new <div>
-           newDiv.innerHTML = anchorTag.innerHTML;
-           // Replace the <a> tag with the new <div> element
-           anchorTag.parentNode.replaceChild(newDiv, anchorTag);
+      indexMenu.querySelectorAll('.index-post > a').forEach(function(anchorTag) {
+        if (targetHref !== "/" && anchorTag.getAttribute('href') === targetHref) {
+          const newDiv = document.createElement('div');
+          newDiv.classList.add('index-selected');
+          newDiv.innerHTML = anchorTag.innerHTML;
+          anchorTag.parentNode.replaceChild(newDiv, anchorTag);
         }
       });
-
     }
 
 

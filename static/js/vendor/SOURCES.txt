@@ -1,0 +1,14 @@
+SHA-256 checksums
+
+MiniSearch 7.2.0 (MIT)
+https://registry.npmjs.org/minisearch/-/minisearch-7.2.0.tgz
+cb3b8126a3ea65d6b387787294f0792b0ea4a40b70f8f37688066a5638e0218a  minisearch-7.2.0.tgz
+0393b3ba253b809d5e55707c7b0875ef9b518a296a006c6739b28876e154edb3  minisearch/dist/es/index.js
+70d37354d6395629fb99edb28cb37a5d356ffa24a48cd02a5def5b83a300a899  minisearch/LICENSE.txt
+
+Snowball 3.1.1 (BSD-3-Clause)
+https://snowballstem.org/dist/jsstemmer-3.1.1.tar.gz
+793c5a4063de2a4cf6601b5a89bdef19a7655318fdd35eeb30c00c4d6a24b8db  jsstemmer-3.1.1.tar.gz
+bf6f03e1a0d29d9e6e669a3a13069187e4095a8c67251e475f5b6b2102974e26  snowball/javascript/base-stemmer.js
+757e191f2f7277b9b8d92cff16966e9338d8d7193cf1baa1b82e7bda5ad71b8b  snowball/javascript/english-stemmer.js
+880802872ce34f313df826e96131b1b147dcfa09c76fc82129f25503a922a678  snowball/COPYING

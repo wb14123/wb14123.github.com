@@ -4365,22 +4365,17 @@
 
   document.addEventListener("DOMContentLoaded", function(event) {
 
-    if (isIndexPage) {
-      var targetHref = new URL(document.referrer).pathname;
-      console.log(targetHref);
+    if (isIndexPage && indexMenu && document.referrer) {
+      const targetHref = new URL(document.referrer).pathname;
 
-      document.querySelectorAll('a').forEach(function(anchorTag) {
-        // Check if the href attribute matches the targetHref
-        if (targetHref != "/" && anchorTag.getAttribute('href') === targetHref) {
-           var newDiv = document.createElement('div');
-           newDiv.classList.add('index-selected');
-           // Copy the content of the <a> tag to the new <div>
-           newDiv.innerHTML = anchorTag.innerHTML;
-           // Replace the <a> tag with the new <div> element
-           anchorTag.parentNode.replaceChild(newDiv, anchorTag);
+      indexMenu.querySelectorAll('.index-post > a').forEach(function(anchorTag) {
+        if (targetHref !== "/" && anchorTag.getAttribute('href') === targetHref) {
+          const newDiv = document.createElement('div');
+          newDiv.classList.add('index-selected');
+          newDiv.innerHTML = anchorTag.innerHTML;
+          anchorTag.parentNode.replaceChild(newDiv, anchorTag);
         }
       });
-
     }
 
 
@@ -4453,19 +4448,20 @@
 
     <section id="page_content">
         <section id="search">
-  <!-- Put the following javascript before the closing </head> tag. -->
-  <script>
-    (function() {
-     var cx = '009333916160064428241:b6_2xiih_a8';
-     var gcse = document.createElement('script'); gcse.type = 'text/javascript'; gcse.async = true;
-     gcse.src = (document.location.protocol == 'https:' ? 'https:' : 'http:') +
-     '//www.google.com/cse/cse.js?cx=' + cx;
-     var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(gcse, s);
-     })();
-  </script>
-
- <!-- Place this tag where you want both of the search box and the search results to render -->
- <gcse:search></gcse:search>
+  <noscript><p>Enable JavaScript to search this site.</p></noscript>
+  <div id="search-form" role="search" hidden>
+    <h1><label for="search-query">Search this site</label></h1>
+    <div class="controls">
+      <input id="search-query" type="search" autocomplete="off" autocorrect="off"
+             autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      <button id="search-submit" type="button">Search</button>
+    </div>
+  </div>
+  <p id="search-status" role="status" aria-live="polite" aria-atomic="true"></p>
+  <button id="search-retry" type="button" hidden>Retry</button>
+  <ol id="search-results" role="list" aria-label="Search results"></ol>
+  <a id="search-more" href="#search-results" hidden>Show more</a>
+  <script type="module" src="/static/js/search.js"></script>
 </section>
 
     </section>

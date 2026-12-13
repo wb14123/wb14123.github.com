@@ -90,14 +90,14 @@ a:hover{
 .per_post {
   border-bottom: thin solid rgb(200, 200, 200);
 }
-#post_list .title{
+:is(#post_list, #search) .title{
   font-size: 30px;
   // white-space: nowrap;
 }
-#post_list .title a{
+:is(#post_list, #search) .title a{
   color:  rgb(60, 60, 60);
 }
-#post_list .title a:hover{
+:is(#post_list, #search) .title a:hover{
   color:black;
   // font-weight: bold;
   text-decoration: none;
@@ -265,7 +265,7 @@ footer#page_footer{
   margin-bottom: 20px;
 }
 
-#post h1{
+#post h1, #search h1{
   font-size: 30px;
 }
 #post h2{
@@ -358,6 +358,46 @@ blockquote {
   color: rgb(120, 120, 120);
 }
 
+body:has(#search) {
+  min-height: 100dvh;
+}
+
+#main_content:has(#search) {
+  display: flex;
+  flex-direction: column;
+}
+
+#page_content:has(#search) {
+  flex-grow: 1;
+  margin: 0;
+}
+
+#search {
+  overflow-wrap: anywhere;
+}
+
+#search .controls {
+  display: flex;
+  gap: 10px;
+}
+
+#search input, #search button {
+  min-height: 44px;
+  font: inherit;
+  color: inherit;
+}
+
+#search input {
+  flex: 1;
+  min-width: 0;
+  outline: none;
+}
+
+#search ol {
+  padding: 0;
+  list-style: none;
+}
+
 #snippets {
   width: 100%;
 }
@@ -387,7 +427,7 @@ blockquote {
 }
 
 
-#load-snippets {
+#load-snippets, #search-more:not([hidden]) {
   margin-top: 40px;
   width: 100% !important;
   text-align: center;
