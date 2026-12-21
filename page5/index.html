@@ -4424,10 +4424,117 @@
 
   });
 
+  document.addEventListener("click", function(event) {
+    // On wide screens the side index is visible. Scroll it to the clicked
+    // category and stay on the current page. On narrow screens the side index
+    // is hidden, so keep the normal link to the index page.
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    // Keep the normal link for keyboard activation so that the index page
+    // stays reachable without a mouse.
+    if (event.detail === 0) return;
+
+    const link = event.target.closest ? event.target.closest('a.category-link') : null;
+    if (!link) return;
+    if (!indexMenu || indexMenu.id !== 'index_menu' || indexMenu.clientHeight === 0) return;
+
+    const hash = new URL(link.href, window.location.href).hash;
+    if (!hash) return;
+
+    let anchor = hash.substring(1);
+    try {
+      anchor = decodeURIComponent(anchor);
+    } catch (e) {}
+    const targetElement = document.getElementById(anchor);
+    if (!targetElement || !indexMenu.contains(targetElement)) return;
+
+    event.preventDefault();
+
+    const menuTop = indexMenu.getBoundingClientRect().top;
+    const targetOffset = targetElement.getBoundingClientRect().top - menuTop + indexMenu.scrollTop;
+    const maxScrollTop = indexMenu.scrollHeight - indexMenu.clientHeight;
+    const targetTop = Math.max(
+      0,
+      Math.min(targetOffset - indexMenu.clientHeight / 3.0, maxScrollTop)
+    );
+    const scrolling = Math.abs(targetTop - indexMenu.scrollTop) > 1;
+    indexMenu.scrollTo({left: 0, top: targetTop, behavior: "smooth"});
+    flashIndexEntry(targetElement, targetTop, scrolling);
+  });
+
+  var flashedElement = null;
+  var flashEndTimer = null;
+  var flashRafId = null;
+
+  function clearFlash() {
+    if (flashRafId) {
+      cancelAnimationFrame(flashRafId);
+      flashRafId = null;
+    }
+    if (flashEndTimer) {
+      clearTimeout(flashEndTimer);
+      flashEndTimer = null;
+    }
+    if (flashedElement) {
+      flashedElement.classList.remove('index-flash');
+      flashedElement = null;
+    }
+  }
+
+  function flashIndexEntry(element, targetTop, scrolling) {
+    clearFlash();
+
+    function start() {
+      clearFlash();
+      flashedElement = element;
+      // Restart the CSS animation if the same category is clicked again.
+      void element.offsetWidth;
+      element.classList.add('index-flash');
+      flashEndTimer = setTimeout(clearFlash, 1500);
+    }
+
+    // The index is already at the category, so there is no scroll to wait for.
+    if (!scrolling) {
+      start();
+      return;
+    }
+
+    // Start the flash on the frame the smooth scroll reaches the category.
+    // The still frame check covers scrolls that end short of the target.
+    var lastScrollTop = indexMenu.scrollTop;
+    var stillFrames = 0;
+
+    function waitForScrollEnd() {
+      var scrollTop = indexMenu.scrollTop;
+      if (Math.abs(scrollTop - targetTop) <= 1) {
+        flashRafId = null;
+        start();
+        return;
+      }
+      if (scrollTop === lastScrollTop) {
+        stillFrames++;
+      } else {
+        stillFrames = 0;
+        lastScrollTop = scrollTop;
+      }
+      if (stillFrames >= 3) {
+        flashRafId = null;
+        start();
+        return;
+      }
+      flashRafId = requestAnimationFrame(waitForScrollEnd);
+    }
+
+    flashRafId = requestAnimationFrame(waitForScrollEnd);
+  }
+
   // Handle URL anchors after page load
   window.addEventListener('load', function() {
     if (window.location.hash) {
       var anchor = window.location.hash.substring(1);
+      try {
+        anchor = decodeURIComponent(anchor);
+      } catch (e) {}
       var targetElement = document.getElementById(anchor);
       if (targetElement) {
         setTimeout(function() {
@@ -4475,91 +4582,106 @@
   
 <div class="per_post">
   <h2 class="title "><a href="/2020-11-08-DNS-Resolving-Bug-in-iOS-14.html">DNS Resolving Bug in iOS 14</a></h2>
-  <div class="description">Posted on 08 Nov 2020 in <a class="category-link" href="/index_page.html#idx-iOS"]">/Computer Science/Operating System/iOS</a></div>
+  
+  <div class="description">Posted on 08 Nov 2020 in <a class="category-link" href="/index_page.html#idx-iOS">/Computer Science/Operating System/iOS</a></div>
   <div class="description"><code>DNS</code><code>iOS</code><code>technology</code><code>self hosted</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2020-11-02-Use-TLA+-to-Verify-Cache-Consistency.html">Use TLA+ to Verify Cache Consistency</a></h2>
-  <div class="description">Posted on 02 Nov 2020 in <a class="category-link" href="/index_page.html#idx-Distributed-System"]">/Computer Science/Distributed System</a></div>
+  
+  <div class="description">Posted on 02 Nov 2020 in <a class="category-link" href="/index_page.html#idx-Distributed-System">/Computer Science/Distributed System</a></div>
   <div class="description"><code>TLA+</code><code>cache</code><code>database</code><code>consistency</code><code>algorithm</code><code>distributed system</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2020-10-18-How-to-Estimate-Max-TPS-from-TPM.html">How to Estimate Max TPS from TPM</a></h2>
-  <div class="description">Posted on 18 Oct 2020 in <a class="category-link" href="/index_page.html#idx-Algorithm"]">/Computer Science/Algorithm</a></div>
+  
+  <div class="description">Posted on 18 Oct 2020 in <a class="category-link" href="/index_page.html#idx-Algorithm">/Computer Science/Algorithm</a></div>
   <div class="description"><code>probability theory</code><code>math</code><code>technology</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2020-10-06-Understand-Liveness-and-Fairness-in-TLA.html">Understand Liveness and Fairness in TLA+</a></h2>
-  <div class="description">Posted on 06 Oct 2020 in <a class="category-link" href="/index_page.html#idx-Distributed-System"]">/Computer Science/Distributed System</a></div>
+  
+  <div class="description">Posted on 06 Oct 2020 in <a class="category-link" href="/index_page.html#idx-Distributed-System">/Computer Science/Distributed System</a></div>
   <div class="description"><code>TLA+</code><code>Formal Proof</code><code>Distributed System</code><code>liveness</code><code>fairness</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2020-09-16-Aurora-Database.html">Aurora Database</a></h2>
-  <div class="description">Posted on 16 Sep 2020 in <a class="category-link" href="/index_page.html#idx-Distributed-System"]">/Computer Science/Distributed System</a></div>
+  
+  <div class="description">Posted on 16 Sep 2020 in <a class="category-link" href="/index_page.html#idx-Distributed-System">/Computer Science/Distributed System</a></div>
   <div class="description"><code>Aurora</code><code>distributed system</code><code>database</code><code>2PC</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2020-09-08-Build-An-Instant-Messaging-System-without-Censorship-Deployment-Options.html">Deploy Matrix for Users in China</a></h2>
-  <div class="description">Posted on 08 Sep 2020 in <a class="category-link" href="/index_page.html#idx-Digital-Life"]">/Computer Science/Digital Life</a></div>
+  
+  <div class="description">Posted on 08 Sep 2020 in <a class="category-link" href="/index_page.html#idx-Digital-Life">/Computer Science/Digital Life</a></div>
   <div class="description"><code>technology</code><code>Matrix</code><code>instant messaging</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2020-08-29-Build-An-Instant_Messaging-System-without-Censorship-Choose-An-Overview-of-Chinese-Internet-Censorship-Strategy.html">An Overview of China's Internet Censorship Strategy</a></h2>
-  <div class="description">Posted on 29 Aug 2020 in <a class="category-link" href="/index_page.html#idx-Digital-Life"]">/Computer Science/Digital Life</a></div>
+  
+  <div class="description">Posted on 29 Aug 2020 in <a class="category-link" href="/index_page.html#idx-Digital-Life">/Computer Science/Digital Life</a></div>
   <div class="description"><code>technology</code><code>GFW</code><code>China</code><code>Internet</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2020-08-23-Build-An-Instant_Messaging-System-without-Censorship-Choose-the-right-technology.html">Matrix: A Self Hosted Instant Messaging Solution with End to End Encryption</a></h2>
-  <div class="description">Posted on 23 Aug 2020 in <a class="category-link" href="/index_page.html#idx-Digital-Life"]">/Computer Science/Digital Life</a></div>
+  
+  <div class="description">Posted on 23 Aug 2020 in <a class="category-link" href="/index_page.html#idx-Digital-Life">/Computer Science/Digital Life</a></div>
   <div class="description"><code>technology</code><code>Matrix</code><code>instant messaging</code><code>censorship</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2020-08-15-Use-RSS-and-Kindle-to-Read-News.html">Use RSS and Kindle to Read News</a></h2>
-  <div class="description">Posted on 15 Aug 2020 in <a class="category-link" href="/index_page.html#idx-Digital-Life"]">/Computer Science/Digital Life</a></div>
+  
+  <div class="description">Posted on 15 Aug 2020 in <a class="category-link" href="/index_page.html#idx-Digital-Life">/Computer Science/Digital Life</a></div>
   <div class="description"><code>technology</code><code>RSS</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title zh"><a href="/2020-08-09-%E7%9B%9B%E5%94%90%E8%AF%97%E4%BA%BA%E5%92%8C%E8%BF%9C%E6%B8%B8.html">盛唐诗人和远游</a></h2>
-  <div class="description">Posted on 09 Aug 2020 in <a class="category-link" href="/index_page.html#idx-Chinese"]">/Thoughts/Chinese</a></div>
+  
+  <div class="description">Posted on 09 Aug 2020 in <a class="category-link" href="/index_page.html#idx-Chinese">/Thoughts/Chinese</a></div>
   <div class="description"><code>life</code><code>poem</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2020-08-02-What-Is-Wrong-abount-Recommendation-System.html">What Is Wrong About Recommendation System</a></h2>
-  <div class="description">Posted on 02 Aug 2020 in <a class="category-link" href="/index_page.html#idx-Digital-Life"]">/Computer Science/Digital Life</a></div>
+  
+  <div class="description">Posted on 02 Aug 2020 in <a class="category-link" href="/index_page.html#idx-Digital-Life">/Computer Science/Digital Life</a></div>
   <div class="description"><code>technology</code><code>RSS</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2020-07-26-Move-from-Twitter-to-Mastodon.html">Move from Twitter to Mastodon</a></h2>
-  <div class="description">Posted on 26 Jul 2020 in <a class="category-link" href="/index_page.html#idx-Digital-Life"]">/Computer Science/Digital Life</a></div>
+  
+  <div class="description">Posted on 26 Jul 2020 in <a class="category-link" href="/index_page.html#idx-Digital-Life">/Computer Science/Digital Life</a></div>
   <div class="description"><code>social network</code><code>Twitter</code><code>Mastodon</code><code>technology</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2020-07-21-The-Tragic-Talented-Programmer.html">The Tragic Talented Programmer</a></h2>
-  <div class="description">Posted on 21 Jul 2020 in <a class="category-link" href="/index_page.html#idx-English"]">/Thoughts/English</a></div>
+  
+  <div class="description">Posted on 21 Jul 2020 in <a class="category-link" href="/index_page.html#idx-English">/Thoughts/English</a></div>
   <div class="description"><code>thoughts</code><code>Temple OS</code><code>programming</code><code>technology</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2020-07-11-Powerful-Type-System.html">Powerful Type System</a></h2>
-  <div class="description">Posted on 11 Jul 2020 in <a class="category-link" href="/index_page.html#idx-Type-System"]">/Computer Science/Programming Language/Type System</a></div>
+  
+  <div class="description">Posted on 11 Jul 2020 in <a class="category-link" href="/index_page.html#idx-Type-System">/Computer Science/Programming Language/Type System</a></div>
   <div class="description"><code>technology</code><code>programming language</code><code>type system</code><code>machine learning</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2020-01-28-Migrate-Arch-Linux-to-Zfs.html">Migrate Arch Linux to ZFS</a></h2>
-  <div class="description">Posted on 28 Jan 2020 in <a class="category-link" href="/index_page.html#idx-Storage"]">/Computer Science/Storage</a></div>
+  
+  <div class="description">Posted on 28 Jan 2020 in <a class="category-link" href="/index_page.html#idx-Storage">/Computer Science/Storage</a></div>
   <div class="description"><code>linux</code><code>zfs</code><code>technology</code><code>freebsd</code></div>
 </div>
 

@@ -4424,10 +4424,117 @@
 
   });
 
+  document.addEventListener("click", function(event) {
+    // On wide screens the side index is visible. Scroll it to the clicked
+    // category and stay on the current page. On narrow screens the side index
+    // is hidden, so keep the normal link to the index page.
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    // Keep the normal link for keyboard activation so that the index page
+    // stays reachable without a mouse.
+    if (event.detail === 0) return;
+
+    const link = event.target.closest ? event.target.closest('a.category-link') : null;
+    if (!link) return;
+    if (!indexMenu || indexMenu.id !== 'index_menu' || indexMenu.clientHeight === 0) return;
+
+    const hash = new URL(link.href, window.location.href).hash;
+    if (!hash) return;
+
+    let anchor = hash.substring(1);
+    try {
+      anchor = decodeURIComponent(anchor);
+    } catch (e) {}
+    const targetElement = document.getElementById(anchor);
+    if (!targetElement || !indexMenu.contains(targetElement)) return;
+
+    event.preventDefault();
+
+    const menuTop = indexMenu.getBoundingClientRect().top;
+    const targetOffset = targetElement.getBoundingClientRect().top - menuTop + indexMenu.scrollTop;
+    const maxScrollTop = indexMenu.scrollHeight - indexMenu.clientHeight;
+    const targetTop = Math.max(
+      0,
+      Math.min(targetOffset - indexMenu.clientHeight / 3.0, maxScrollTop)
+    );
+    const scrolling = Math.abs(targetTop - indexMenu.scrollTop) > 1;
+    indexMenu.scrollTo({left: 0, top: targetTop, behavior: "smooth"});
+    flashIndexEntry(targetElement, targetTop, scrolling);
+  });
+
+  var flashedElement = null;
+  var flashEndTimer = null;
+  var flashRafId = null;
+
+  function clearFlash() {
+    if (flashRafId) {
+      cancelAnimationFrame(flashRafId);
+      flashRafId = null;
+    }
+    if (flashEndTimer) {
+      clearTimeout(flashEndTimer);
+      flashEndTimer = null;
+    }
+    if (flashedElement) {
+      flashedElement.classList.remove('index-flash');
+      flashedElement = null;
+    }
+  }
+
+  function flashIndexEntry(element, targetTop, scrolling) {
+    clearFlash();
+
+    function start() {
+      clearFlash();
+      flashedElement = element;
+      // Restart the CSS animation if the same category is clicked again.
+      void element.offsetWidth;
+      element.classList.add('index-flash');
+      flashEndTimer = setTimeout(clearFlash, 1500);
+    }
+
+    // The index is already at the category, so there is no scroll to wait for.
+    if (!scrolling) {
+      start();
+      return;
+    }
+
+    // Start the flash on the frame the smooth scroll reaches the category.
+    // The still frame check covers scrolls that end short of the target.
+    var lastScrollTop = indexMenu.scrollTop;
+    var stillFrames = 0;
+
+    function waitForScrollEnd() {
+      var scrollTop = indexMenu.scrollTop;
+      if (Math.abs(scrollTop - targetTop) <= 1) {
+        flashRafId = null;
+        start();
+        return;
+      }
+      if (scrollTop === lastScrollTop) {
+        stillFrames++;
+      } else {
+        stillFrames = 0;
+        lastScrollTop = scrollTop;
+      }
+      if (stillFrames >= 3) {
+        flashRafId = null;
+        start();
+        return;
+      }
+      flashRafId = requestAnimationFrame(waitForScrollEnd);
+    }
+
+    flashRafId = requestAnimationFrame(waitForScrollEnd);
+  }
+
   // Handle URL anchors after page load
   window.addEventListener('load', function() {
     if (window.location.hash) {
       var anchor = window.location.hash.substring(1);
+      try {
+        anchor = decodeURIComponent(anchor);
+      } catch (e) {}
       var targetElement = document.getElementById(anchor);
       if (targetElement) {
         setTimeout(function() {
@@ -4475,91 +4582,106 @@
   
 <div class="per_post">
   <h2 class="title "><a href="/2015-11-03-The-Proper-Way-to-Use-Spark-Checkpoint.html">The Proper Way to Use Spark Checkpoint</a></h2>
-  <div class="description">Posted on 03 Nov 2015 in <a class="category-link" href="/index_page.html#idx-Data-Processing"]">/Computer Science/Data Processing</a></div>
+  
+  <div class="description">Posted on 03 Nov 2015 in <a class="category-link" href="/index_page.html#idx-Data-Processing">/Computer Science/Data Processing</a></div>
   <div class="description"><code>spark</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2015-07-02-My-Recent-Work-About-Neural-Networks.html">My Recent Work About Neural Networks</a></h2>
-  <div class="description">Posted on 02 Jul 2015 in <a class="category-link" href="/index_page.html#idx-Machine-Learning"]">/Computer Science/Machine Learning</a></div>
+  
+  <div class="description">Posted on 02 Jul 2015 in <a class="category-link" href="/index_page.html#idx-Machine-Learning">/Computer Science/Machine Learning</a></div>
   <div class="description"><code>neural network</code><code>deep learning</code><code>programming</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2015-04-29-Use-Docker-to-Submit-Spark-Jobs.html">Use Docker to Submit Spark Jobs</a></h2>
-  <div class="description">Posted on 29 Apr 2015 in <a class="category-link" href="/index_page.html#idx-Data-Processing"]">/Computer Science/Data Processing</a></div>
+  
+  <div class="description">Posted on 29 Apr 2015 in <a class="category-link" href="/index_page.html#idx-Data-Processing">/Computer Science/Data Processing</a></div>
   <div class="description"><code>Docker</code><code>Spark</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2015-04-26-How-About-Translate-IMAP-And-SMTP-Into-HTTP-API.html">How About Translate IMAP And SMTP Into HTTP API?</a></h2>
-  <div class="description">Posted on 26 Apr 2015 in <a class="category-link" href="/index_page.html#idx-Software-Engineering"]">/Computer Science/Software Engineering</a></div>
+  
+  <div class="description">Posted on 26 Apr 2015 in <a class="category-link" href="/index_page.html#idx-Software-Engineering">/Computer Science/Software Engineering</a></div>
   <div class="description"><code>programming</code><code>email</code><code>thought</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2015-01-17-Backpropagation-Algorithm.html">Backpropagation Algorithm</a></h2>
-  <div class="description">Posted on 17 Jan 2015 in <a class="category-link" href="/index_page.html#idx-Machine-Learning"]">/Computer Science/Machine Learning</a></div>
+  
+  <div class="description">Posted on 17 Jan 2015 in <a class="category-link" href="/index_page.html#idx-Machine-Learning">/Computer Science/Machine Learning</a></div>
   <div class="description"><code>algorithm</code><code>deep learning</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2014-12-28-Why-Use-Reflections-to-Write-A-Web-Framework.html">Why Use Reflections to Write A Web Framework</a></h2>
-  <div class="description">Posted on 28 Dec 2014 in <a class="category-link" href="/index_page.html#idx-Bard"]">/Projects/Bard</a></div>
+  
+  <div class="description">Posted on 28 Dec 2014 in <a class="category-link" href="/index_page.html#idx-Bard">/Projects/Bard</a></div>
   <div class="description"><code>web</code><code>programming</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2014-12-16-The-Thoughts-Behind-Bard-Framework.html">The Thoughts Behind Bard Framework</a></h2>
-  <div class="description">Posted on 16 Dec 2014 in <a class="category-link" href="/index_page.html#idx-Bard"]">/Projects/Bard</a></div>
+  
+  <div class="description">Posted on 16 Dec 2014 in <a class="category-link" href="/index_page.html#idx-Bard">/Projects/Bard</a></div>
   <div class="description"><code>web</code><code>programming</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2014-11-03-Docker-Is-the-One-Scaffolding-to-Rule-Them-All.html">Docker Is the One Scaffolding to Rule Them All</a></h2>
-  <div class="description">Posted on 03 Nov 2014 in <a class="category-link" href="/index_page.html#idx-Virtualization"]">/Computer Science/Virtualization</a></div>
+  
+  <div class="description">Posted on 03 Nov 2014 in <a class="category-link" href="/index_page.html#idx-Virtualization">/Computer Science/Virtualization</a></div>
   <div class="description"><code>Docker</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2014-09-01-Notes-On-Go-Scheduler.html">Notes On Go Scheduler</a></h2>
-  <div class="description">Posted on 01 Sep 2014 in <a class="category-link" href="/index_page.html#idx-Go"]">/Computer Science/Programming Language/Go</a></div>
+  
+  <div class="description">Posted on 01 Sep 2014 in <a class="category-link" href="/index_page.html#idx-Go">/Computer Science/Programming Language/Go</a></div>
   <div class="description"><code>golang</code><code>scheduler</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2014-08-02-RESTful-API-with-Type-System.html">RESTful API with Type System</a></h2>
-  <div class="description">Posted on 02 Aug 2014 in <a class="category-link" href="/index_page.html#idx-Type-System"]">/Computer Science/Programming Language/Type System</a></div>
+  
+  <div class="description">Posted on 02 Aug 2014 in <a class="category-link" href="/index_page.html#idx-Type-System">/Computer Science/Programming Language/Type System</a></div>
   <div class="description"><code>web</code><code>language</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title zh"><a href="/2014-07-20-The-Travel-to-Tokyo.html">东京之旅</a></h2>
-  <div class="description">Posted on 20 Jul 2014 in <a class="category-link" href="/index_page.html#idx-Life"]">/Life</a></div>
+  
+  <div class="description">Posted on 20 Jul 2014 in <a class="category-link" href="/index_page.html#idx-Life">/Life</a></div>
   <div class="description"><code>life</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2014-05-16-Experiment-On-Combining-OOP-With-Erlang's-Actor-Model.html">Experiment On Combining OOP With Erlang's Actor Model</a></h2>
-  <div class="description">Posted on 16 May 2014 in <a class="category-link" href="/index_page.html#idx-Erlang"]">/Computer Science/Programming Language/Erlang</a></div>
+  
+  <div class="description">Posted on 16 May 2014 in <a class="category-link" href="/index_page.html#idx-Erlang">/Computer Science/Programming Language/Erlang</a></div>
   <div class="description"><code>erlang</code><code>elixir</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2014-04-27-Why-I-Come-Back-to-Erlang.html">Why I Come Back to Erlang</a></h2>
-  <div class="description">Posted on 27 Apr 2014 in <a class="category-link" href="/index_page.html#idx-Erlang"]">/Computer Science/Programming Language/Erlang</a></div>
+  
+  <div class="description">Posted on 27 Apr 2014 in <a class="category-link" href="/index_page.html#idx-Erlang">/Computer Science/Programming Language/Erlang</a></div>
   <div class="description"><code>erlang</code><code>node.js</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2014-02-14-What-is-Wrong-about-HTML.html">What is Wrong about HTML and CSS</a></h2>
-  <div class="description">Posted on 14 Feb 2014 in <a class="category-link" href="/index_page.html#idx-Javascript"]">/Computer Science/UI/Javascript</a></div>
+  
+  <div class="description">Posted on 14 Feb 2014 in <a class="category-link" href="/index_page.html#idx-Javascript">/Computer Science/UI/Javascript</a></div>
   <div class="description"><code>web</code><code>HTML</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2014-01-28-HTML-+-CSS-+-JS-is-Good.html">HTML + CSS + JS is Good</a></h2>
-  <div class="description">Posted on 28 Jan 2014 in <a class="category-link" href="/index_page.html#idx-Javascript"]">/Computer Science/UI/Javascript</a></div>
+  
+  <div class="description">Posted on 28 Jan 2014 in <a class="category-link" href="/index_page.html#idx-Javascript">/Computer Science/UI/Javascript</a></div>
   <div class="description"><code>web</code><code>UI</code><code>frontend</code></div>
 </div>
 

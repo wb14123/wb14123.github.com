@@ -4424,10 +4424,117 @@
 
   });
 
+  document.addEventListener("click", function(event) {
+    // On wide screens the side index is visible. Scroll it to the clicked
+    // category and stay on the current page. On narrow screens the side index
+    // is hidden, so keep the normal link to the index page.
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    // Keep the normal link for keyboard activation so that the index page
+    // stays reachable without a mouse.
+    if (event.detail === 0) return;
+
+    const link = event.target.closest ? event.target.closest('a.category-link') : null;
+    if (!link) return;
+    if (!indexMenu || indexMenu.id !== 'index_menu' || indexMenu.clientHeight === 0) return;
+
+    const hash = new URL(link.href, window.location.href).hash;
+    if (!hash) return;
+
+    let anchor = hash.substring(1);
+    try {
+      anchor = decodeURIComponent(anchor);
+    } catch (e) {}
+    const targetElement = document.getElementById(anchor);
+    if (!targetElement || !indexMenu.contains(targetElement)) return;
+
+    event.preventDefault();
+
+    const menuTop = indexMenu.getBoundingClientRect().top;
+    const targetOffset = targetElement.getBoundingClientRect().top - menuTop + indexMenu.scrollTop;
+    const maxScrollTop = indexMenu.scrollHeight - indexMenu.clientHeight;
+    const targetTop = Math.max(
+      0,
+      Math.min(targetOffset - indexMenu.clientHeight / 3.0, maxScrollTop)
+    );
+    const scrolling = Math.abs(targetTop - indexMenu.scrollTop) > 1;
+    indexMenu.scrollTo({left: 0, top: targetTop, behavior: "smooth"});
+    flashIndexEntry(targetElement, targetTop, scrolling);
+  });
+
+  var flashedElement = null;
+  var flashEndTimer = null;
+  var flashRafId = null;
+
+  function clearFlash() {
+    if (flashRafId) {
+      cancelAnimationFrame(flashRafId);
+      flashRafId = null;
+    }
+    if (flashEndTimer) {
+      clearTimeout(flashEndTimer);
+      flashEndTimer = null;
+    }
+    if (flashedElement) {
+      flashedElement.classList.remove('index-flash');
+      flashedElement = null;
+    }
+  }
+
+  function flashIndexEntry(element, targetTop, scrolling) {
+    clearFlash();
+
+    function start() {
+      clearFlash();
+      flashedElement = element;
+      // Restart the CSS animation if the same category is clicked again.
+      void element.offsetWidth;
+      element.classList.add('index-flash');
+      flashEndTimer = setTimeout(clearFlash, 1500);
+    }
+
+    // The index is already at the category, so there is no scroll to wait for.
+    if (!scrolling) {
+      start();
+      return;
+    }
+
+    // Start the flash on the frame the smooth scroll reaches the category.
+    // The still frame check covers scrolls that end short of the target.
+    var lastScrollTop = indexMenu.scrollTop;
+    var stillFrames = 0;
+
+    function waitForScrollEnd() {
+      var scrollTop = indexMenu.scrollTop;
+      if (Math.abs(scrollTop - targetTop) <= 1) {
+        flashRafId = null;
+        start();
+        return;
+      }
+      if (scrollTop === lastScrollTop) {
+        stillFrames++;
+      } else {
+        stillFrames = 0;
+        lastScrollTop = scrollTop;
+      }
+      if (stillFrames >= 3) {
+        flashRafId = null;
+        start();
+        return;
+      }
+      flashRafId = requestAnimationFrame(waitForScrollEnd);
+    }
+
+    flashRafId = requestAnimationFrame(waitForScrollEnd);
+  }
+
   // Handle URL anchors after page load
   window.addEventListener('load', function() {
     if (window.location.hash) {
       var anchor = window.location.hash.substring(1);
+      try {
+        anchor = decodeURIComponent(anchor);
+      } catch (e) {}
       var targetElement = document.getElementById(anchor);
       if (targetElement) {
         setTimeout(function() {
@@ -4475,91 +4582,106 @@
   
 <div class="per_post">
   <h2 class="title "><a href="/2022-12-03-How-RSS-Brain-Shows-Related-Articles.html">How RSS Brain Shows Related Articles</a></h2>
-  <div class="description">Posted on 03 Dec 2022 in <a class="category-link" href="/index_page.html#idx-RSS-Brain"]">/Projects/RSS Brain</a></div>
+  
+  <div class="description">Posted on 03 Dec 2022 in <a class="category-link" href="/index_page.html#idx-RSS-Brain">/Projects/RSS Brain</a></div>
   <div class="description"><code>RSS</code><code>project</code><code>RSS Brain</code><code>digital life</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2022-10-29-RSS-Brain-Yet-Another-RSS-Reader-With-More-Features.html">RSS Brain: Yet Another RSS Reader, With More Features</a></h2>
-  <div class="description">Posted on 29 Oct 2022 in <a class="category-link" href="/index_page.html#idx-RSS-Brain"]">/Projects/RSS Brain</a></div>
+  
+  <div class="description">Posted on 29 Oct 2022 in <a class="category-link" href="/index_page.html#idx-RSS-Brain">/Projects/RSS Brain</a></div>
   <div class="description"><code>RSS</code><code>project</code><code>RSS Brain</code><code>digital life</code><code>news</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2022-08-20-Apple-In-App-Purchase-Server-to-Server-Notification-Handling-with-Scala-Java.html">Handle Apple In-App-Purchase Server Notification with Scala/Java</a></h2>
-  <div class="description">Posted on 20 Aug 2022 in <a class="category-link" href="/index_page.html#idx-iOS"]">Computer Science/Operating System/iOS</a></div>
+  
+  <div class="description">Posted on 20 Aug 2022 in <a class="category-link" href="/index_page.html#idx-iOS">Computer Science/Operating System/iOS</a></div>
   <div class="description"><code>iOS</code><code>Apple</code><code>In App Purchase</code><code>Scala</code><code>Java</code><code>Programming</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2022-05-02-A-Library-to-Make-It-Easier-to-Use-Scala-with-GRPC.html">A Library to Make It Easier to Use Scala with gRPC</a></h2>
-  <div class="description">Posted on 02 May 2022 in <a class="category-link" href="/index_page.html#idx-Scala2grpc"]">/Projects/Scala2grpc</a></div>
+  
+  <div class="description">Posted on 02 May 2022 in <a class="category-link" href="/index_page.html#idx-Scala2grpc">/Projects/Scala2grpc</a></div>
   <div class="description"><code>Programming</code><code>Scala</code><code>gRPC</code><code>backend</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2022-04-24-A-Travel-to-Montreal.html">A Travel to Montreal</a></h2>
-  <div class="description">Posted on 24 Apr 2022 in <a class="category-link" href="/index_page.html#idx-Life"]">/Life</a></div>
+  
+  <div class="description">Posted on 24 Apr 2022 in <a class="category-link" href="/index_page.html#idx-Life">/Life</a></div>
   <div class="description"><code>life</code><code>Montreal</code><code>Canada</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title zh"><a href="/2022-04-04-%E5%8D%81%E4%B8%89%E5%B9%B4%E5%89%8D%E8%A2%AB%E9%9A%94%E7%A6%BB%E7%9A%84%E7%BB%8F%E5%8E%86.html">十三年前被隔离的经历</a></h2>
-  <div class="description">Posted on 04 Apr 2022 in <a class="category-link" href="/index_page.html#idx-Life"]">/Life</a></div>
+  
+  <div class="description">Posted on 04 Apr 2022 in <a class="category-link" href="/index_page.html#idx-Life">/Life</a></div>
   <div class="description"><code>life</code><code>Covid-19</code><code>H1N1</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2021-10-31-Add-Index-to-My-Blog.html">Add Index to My Blog</a></h2>
-  <div class="description">Posted on 31 Oct 2021 in <a class="category-link" href="/index_page.html#idx-Blog"]">/Projects/Blog</a></div>
+  
+  <div class="description">Posted on 31 Oct 2021 in <a class="category-link" href="/index_page.html#idx-Blog">/Projects/Blog</a></div>
   <div class="description"><code>blog</code><code>index</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2021-09-19-Personal-ZFS-Offsite-Online-Backup-Solution.html">Personal ZFS Offsite Backup Solution</a></h2>
-  <div class="description">Posted on 19 Sep 2021 in <a class="category-link" href="/index_page.html#idx-Storage"]">/Computer Science/Storage</a></div>
+  
+  <div class="description">Posted on 19 Sep 2021 in <a class="category-link" href="/index_page.html#idx-Storage">/Computer Science/Storage</a></div>
   <div class="description"><code>zfs</code><code>backup</code><code>secure boot</code><code>linux</code><code>tech</code><code>vpn</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2021-06-30-Why-Big-Companies-Need-to-Adopt-Open-Source.html">Why Big Companies Need to Adopt Open Source</a></h2>
-  <div class="description">Posted on 30 Jun 2021 in <a class="category-link" href="/index_page.html#idx-Software-Engineering"]">/Computer Science/Software Engineering</a></div>
+  
+  <div class="description">Posted on 30 Jun 2021 in <a class="category-link" href="/index_page.html#idx-Software-Engineering">/Computer Science/Software Engineering</a></div>
   <div class="description"><code>thoughts</code><code>tech</code><code>open source</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2021-03-08-In-Defence-of-Disabling-Swap.html">In Defence of Disabling Swap</a></h2>
-  <div class="description">Posted on 08 Mar 2021 in <a class="category-link" href="/index_page.html#idx-Linux"]">/Computer Science/Operating System/Linux</a></div>
+  
+  <div class="description">Posted on 08 Mar 2021 in <a class="category-link" href="/index_page.html#idx-Linux">/Computer Science/Operating System/Linux</a></div>
   <div class="description"><code>Linux</code><code>swap</code><code>memory</code><code>technology</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2021-02-21-Define-Infrastructure-as-Code.html">Define Infrastructure as Code</a></h2>
-  <div class="description">Posted on 21 Feb 2021 in <a class="category-link" href="/index_page.html#idx-Software-Engineering"]">/Computer Science/Software Engineering</a></div>
+  
+  <div class="description">Posted on 21 Feb 2021 in <a class="category-link" href="/index_page.html#idx-Software-Engineering">/Computer Science/Software Engineering</a></div>
   <div class="description"><code>cloud</code><code>docker</code><code>aws</code><code>cdk</code><code>technology</code><code>programming</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2021-02-12-Setup-SSH-Authentication-with-YubiKey.html">Setup SSH Authentication with YubiKey</a></h2>
-  <div class="description">Posted on 12 Feb 2021 in <a class="category-link" href="/index_page.html#idx-Linux"]">/Computer Science/Operating System/Linux</a></div>
+  
+  <div class="description">Posted on 12 Feb 2021 in <a class="category-link" href="/index_page.html#idx-Linux">/Computer Science/Operating System/Linux</a></div>
   <div class="description"><code>linux</code><code>ssh</code><code>security</code><code>yubikey</code><code>yubico</code><code>pam</code><code>pam-u2f</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2021-01-26-My-2020-in-Review.html">My 2020 in Review</a></h2>
-  <div class="description">Posted on 26 Jan 2021 in <a class="category-link" href="/index_page.html#idx-Life"]">/Life</a></div>
+  
+  <div class="description">Posted on 26 Jan 2021 in <a class="category-link" href="/index_page.html#idx-Life">/Life</a></div>
   <div class="description"><code>life</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2020-12-14-Redis-Implementation-for-Cache-and-Database-Consistency.html">Redis Implementation for Cache and Database Consistency</a></h2>
-  <div class="description">Posted on 14 Dec 2020 in <a class="category-link" href="/index_page.html#idx-Distributed-System"]">/Computer Science/Distributed System</a></div>
+  
+  <div class="description">Posted on 14 Dec 2020 in <a class="category-link" href="/index_page.html#idx-Distributed-System">/Computer Science/Distributed System</a></div>
   <div class="description"><code>Redis</code><code>database</code><code>consistency</code><code>Jepsen</code><code>distributed system</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2020-11-29-Keep-Data-Consistency-During-Database-Migration.html">Keep Data Consistency During Database Migration</a></h2>
-  <div class="description">Posted on 29 Nov 2020 in <a class="category-link" href="/index_page.html#idx-Distributed-System"]">/Computer Science/Distributed System</a></div>
+  
+  <div class="description">Posted on 29 Nov 2020 in <a class="category-link" href="/index_page.html#idx-Distributed-System">/Computer Science/Distributed System</a></div>
   <div class="description"><code>database</code><code>distributed system</code><code>consistency</code></div>
 </div>
 

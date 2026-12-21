@@ -4424,10 +4424,117 @@
 
   });
 
+  document.addEventListener("click", function(event) {
+    // On wide screens the side index is visible. Scroll it to the clicked
+    // category and stay on the current page. On narrow screens the side index
+    // is hidden, so keep the normal link to the index page.
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    // Keep the normal link for keyboard activation so that the index page
+    // stays reachable without a mouse.
+    if (event.detail === 0) return;
+
+    const link = event.target.closest ? event.target.closest('a.category-link') : null;
+    if (!link) return;
+    if (!indexMenu || indexMenu.id !== 'index_menu' || indexMenu.clientHeight === 0) return;
+
+    const hash = new URL(link.href, window.location.href).hash;
+    if (!hash) return;
+
+    let anchor = hash.substring(1);
+    try {
+      anchor = decodeURIComponent(anchor);
+    } catch (e) {}
+    const targetElement = document.getElementById(anchor);
+    if (!targetElement || !indexMenu.contains(targetElement)) return;
+
+    event.preventDefault();
+
+    const menuTop = indexMenu.getBoundingClientRect().top;
+    const targetOffset = targetElement.getBoundingClientRect().top - menuTop + indexMenu.scrollTop;
+    const maxScrollTop = indexMenu.scrollHeight - indexMenu.clientHeight;
+    const targetTop = Math.max(
+      0,
+      Math.min(targetOffset - indexMenu.clientHeight / 3.0, maxScrollTop)
+    );
+    const scrolling = Math.abs(targetTop - indexMenu.scrollTop) > 1;
+    indexMenu.scrollTo({left: 0, top: targetTop, behavior: "smooth"});
+    flashIndexEntry(targetElement, targetTop, scrolling);
+  });
+
+  var flashedElement = null;
+  var flashEndTimer = null;
+  var flashRafId = null;
+
+  function clearFlash() {
+    if (flashRafId) {
+      cancelAnimationFrame(flashRafId);
+      flashRafId = null;
+    }
+    if (flashEndTimer) {
+      clearTimeout(flashEndTimer);
+      flashEndTimer = null;
+    }
+    if (flashedElement) {
+      flashedElement.classList.remove('index-flash');
+      flashedElement = null;
+    }
+  }
+
+  function flashIndexEntry(element, targetTop, scrolling) {
+    clearFlash();
+
+    function start() {
+      clearFlash();
+      flashedElement = element;
+      // Restart the CSS animation if the same category is clicked again.
+      void element.offsetWidth;
+      element.classList.add('index-flash');
+      flashEndTimer = setTimeout(clearFlash, 1500);
+    }
+
+    // The index is already at the category, so there is no scroll to wait for.
+    if (!scrolling) {
+      start();
+      return;
+    }
+
+    // Start the flash on the frame the smooth scroll reaches the category.
+    // The still frame check covers scrolls that end short of the target.
+    var lastScrollTop = indexMenu.scrollTop;
+    var stillFrames = 0;
+
+    function waitForScrollEnd() {
+      var scrollTop = indexMenu.scrollTop;
+      if (Math.abs(scrollTop - targetTop) <= 1) {
+        flashRafId = null;
+        start();
+        return;
+      }
+      if (scrollTop === lastScrollTop) {
+        stillFrames++;
+      } else {
+        stillFrames = 0;
+        lastScrollTop = scrollTop;
+      }
+      if (stillFrames >= 3) {
+        flashRafId = null;
+        start();
+        return;
+      }
+      flashRafId = requestAnimationFrame(waitForScrollEnd);
+    }
+
+    flashRafId = requestAnimationFrame(waitForScrollEnd);
+  }
+
   // Handle URL anchors after page load
   window.addEventListener('load', function() {
     if (window.location.hash) {
       var anchor = window.location.hash.substring(1);
+      try {
+        anchor = decodeURIComponent(anchor);
+      } catch (e) {}
       var targetElement = document.getElementById(anchor);
       if (targetElement) {
         setTimeout(function() {
@@ -4475,91 +4582,106 @@
   
 <div class="per_post">
   <h2 class="title "><a href="/2023-12-29-Scala-Macro-Tutorial.html">Scala 2 Macro Tutorial</a></h2>
-  <div class="description">Posted on 29 Dec 2023 in <a class="category-link" href="/index_page.html#idx-Scala"]">/Computer Science/Programming Language/Scala</a></div>
+  
+  <div class="description">Posted on 29 Dec 2023 in <a class="category-link" href="/index_page.html#idx-Scala">/Computer Science/Programming Language/Scala</a></div>
   <div class="description"><code>Scala</code><code>macro</code><code>meta programming</code><code>AOP</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2023-12-14-ZFS-Profiling-on-Arch-Linux.html">ZFS Profiling on Arch Linux</a></h2>
-  <div class="description">Posted on 14 Dec 2023 in <a class="category-link" href="/index_page.html#idx-Storage"]">/Computer Science/Storage</a></div>
+  
+  <div class="description">Posted on 14 Dec 2023 in <a class="category-link" href="/index_page.html#idx-Storage">/Computer Science/Storage</a></div>
   <div class="description"><code>ZFS</code><code>Linux</code><code>Profiling</code><code>dkms</code><code>kernel</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2023-11-28-Introduce-K3s-CephFS-and-MetalLB-to-My-High-Avaliable-Cluster.html">Introduce K3s, CephFS and MetalLB to My High Available Cluster</a></h2>
-  <div class="description">Posted on 28 Nov 2023 in <a class="category-link" href="/index_page.html#idx-Distributed-System-Infrastructure"]">/Computer Science/Distributed System Infrastructure</a></div>
+  
+  <div class="description">Posted on 28 Nov 2023 in <a class="category-link" href="/index_page.html#idx-Distributed-System-Infrastructure">/Computer Science/Distributed System Infrastructure</a></div>
   <div class="description"><code>Kubernetes</code><code>CephFS</code><code>MetalLB</code><code>k3s</code><code>Infrastructure</code><code>devops</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2023-11-14-Update-On-RSS-Brain-to-Find-Related-Articles-with-Machine-Learning.html">Update on RSS Brain to Find Related Articles with Machine Learning</a></h2>
-  <div class="description">Posted on 14 Nov 2023 in <a class="category-link" href="/index_page.html#idx-RSS-Brain"]">/Projects/RSS Brain</a></div>
+  
+  <div class="description">Posted on 14 Nov 2023 in <a class="category-link" href="/index_page.html#idx-RSS-Brain">/Projects/RSS Brain</a></div>
   <div class="description"><code>RSS Brain</code><code>Machine Learning</code><code>Neural Network</code><code>Embeddings</code><code>Python</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2023-11-10-Index-Sidebar-on-My-Blog.html">Add Index Sidebar to My Blog</a></h2>
-  <div class="description">Posted on 10 Nov 2023 in <a class="category-link" href="/index_page.html#idx-Blog"]">Projects/Blog</a></div>
+  
+  <div class="description">Posted on 10 Nov 2023 in <a class="category-link" href="/index_page.html#idx-Blog">Projects/Blog</a></div>
   <div class="description"><code>blog</code><code>Jekyll</code><code>Javascript</code><code>design</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2023-11-04-How-to-Cleanup-Ceph-Filesystem-for-Deleted-Kubernetes-Persistent-Volume.html">How to Cleanup Ceph Filesystem for Deleted Kubernetes Persistent Volume</a></h2>
-  <div class="description">Posted on 04 Nov 2023 in <a class="category-link" href="/index_page.html#idx-Distributed-System-Infrastructure"]">/Computer Science/Distributed System Infrastructure</a></div>
+  
+  <div class="description">Posted on 04 Nov 2023 in <a class="category-link" href="/index_page.html#idx-Distributed-System-Infrastructure">/Computer Science/Distributed System Infrastructure</a></div>
   <div class="description"><code>Kubernetes</code><code>Ceph</code><code>Distributed file system</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2023-10-22-Full-Disk-Encryption-with-Yubikey.html">Linux Full Disk Encryption with Yubikey</a></h2>
-  <div class="description">Posted on 22 Oct 2023 in <a class="category-link" href="/index_page.html#idx-Linux"]">/Computer Science/Operating System/Linux</a></div>
+  
+  <div class="description">Posted on 22 Oct 2023 in <a class="category-link" href="/index_page.html#idx-Linux">/Computer Science/Operating System/Linux</a></div>
   <div class="description"><code>Yubikey</code><code>Linux</code><code>Encryption</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2023-09-30-A-Boring-JVM-Memory-Profiling-Story.html">A Boring JVM Memory Profiling Story</a></h2>
-  <div class="description">Posted on 30 Sep 2023 in <a class="category-link" href="/index_page.html#idx-Scala"]">/Computer Science/Programming Language/Scala</a></div>
+  
+  <div class="description">Posted on 30 Sep 2023 in <a class="category-link" href="/index_page.html#idx-Scala">/Computer Science/Programming Language/Scala</a></div>
   <div class="description"><code>Java</code><code>JVM</code><code>Memory Leak</code><code>Scala</code><code>JProfiler</code><code>Profiling</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2023-09-24-Jekyll-Plugin-to-Load-Asciicast-Locally.html">Jekyll Plugin to Load Asciinema Recordings Locally</a></h2>
-  <div class="description">Posted on 24 Sep 2023 in <a class="category-link" href="/index_page.html#idx-Blog"]">/Projects/Blog</a></div>
+  
+  <div class="description">Posted on 24 Sep 2023 in <a class="category-link" href="/index_page.html#idx-Blog">/Projects/Blog</a></div>
   <div class="description"><code>Jekyll</code><code>Blog</code><code>command line</code><code>Asciicast</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2023-09-23-Migrate-Scala2Grpc-to-Cats-Effect-3.html">Migrate Scala2grpc to Cats Effect 3</a></h2>
-  <div class="description">Posted on 23 Sep 2023 in <a class="category-link" href="/index_page.html#idx-Scala2grpc"]">/Projects/Scala2grpc</a></div>
+  
+  <div class="description">Posted on 23 Sep 2023 in <a class="category-link" href="/index_page.html#idx-Scala2grpc">/Projects/Scala2grpc</a></div>
   <div class="description"><code>Programming</code><code>Scala</code><code>gRPC</code><code>Cats</code><code>Functional Programming</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2023-09-01-Build-a-Linux-Virtual-Machine-for-Windows-Apps.html">Build a Linux Virtual Machine for Windows Apps</a></h2>
-  <div class="description">Posted on 01 Sep 2023 in <a class="category-link" href="/index_page.html#idx-Linux"]">/Computer Science/Operating System/Linux</a></div>
+  
+  <div class="description">Posted on 01 Sep 2023 in <a class="category-link" href="/index_page.html#idx-Linux">/Computer Science/Operating System/Linux</a></div>
   <div class="description"><code>Linux</code><code>Windows</code><code>Virtual Machine</code><code>Deepin</code><code>Wine</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2023-08-27-Compare-Task-Processing-Approaches-in-Scala.html">Compare Task Processing Approaches in Scala</a></h2>
-  <div class="description">Posted on 27 Aug 2023 in <a class="category-link" href="/index_page.html#idx-Scala"]">/Computer Science/Programming Language/Scala</a></div>
+  
+  <div class="description">Posted on 27 Aug 2023 in <a class="category-link" href="/index_page.html#idx-Scala">/Computer Science/Programming Language/Scala</a></div>
   <div class="description"><code>Scala</code><code>concurrent</code><code>cats</code><code>cats-effect</code><code>fs2</code><code>queue</code><code>stream</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2023-05-22-Upgrade-Kubernetes-from-1.23-to-1.24.html">Upgrade Kubernetes from 1.23 to 1.24</a></h2>
-  <div class="description">Posted on 22 May 2023 in <a class="category-link" href="/index_page.html#idx-Distributed-System-Infrastructure"]">/Computer Science/Distributed System Infrastructure</a></div>
+  
+  <div class="description">Posted on 22 May 2023 in <a class="category-link" href="/index_page.html#idx-Distributed-System-Infrastructure">/Computer Science/Distributed System Infrastructure</a></div>
   <div class="description"><code>Kubernetes</code><code>container</code><code>Docker</code><code>Linux</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2023-03-13-Infrastructure-Setup-for-High-Availability.html">Infrastructure Setup for High Availability</a></h2>
-  <div class="description">Posted on 13 Mar 2023 in <a class="category-link" href="/index_page.html#idx-Distributed-System-Infrastructure"]">/Computer Science/Distributed System Infrastructure</a></div>
+  
+  <div class="description">Posted on 13 Mar 2023 in <a class="category-link" href="/index_page.html#idx-Distributed-System-Infrastructure">/Computer Science/Distributed System Infrastructure</a></div>
   <div class="description"><code>Kubernetes</code><code>GlusterFS</code><code>CockroachDB</code><code>tech</code><code>high availability</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2023-01-26-My-2022-in-Review.html">My 2022 in Review</a></h2>
-  <div class="description">Posted on 26 Jan 2023 in <a class="category-link" href="/index_page.html#idx-Life"]">/Life</a></div>
+  
+  <div class="description">Posted on 26 Jan 2023 in <a class="category-link" href="/index_page.html#idx-Life">/Life</a></div>
   <div class="description"><code>life</code></div>
 </div>
 

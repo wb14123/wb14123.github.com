@@ -4424,10 +4424,117 @@
 
   });
 
+  document.addEventListener("click", function(event) {
+    // On wide screens the side index is visible. Scroll it to the clicked
+    // category and stay on the current page. On narrow screens the side index
+    // is hidden, so keep the normal link to the index page.
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    // Keep the normal link for keyboard activation so that the index page
+    // stays reachable without a mouse.
+    if (event.detail === 0) return;
+
+    const link = event.target.closest ? event.target.closest('a.category-link') : null;
+    if (!link) return;
+    if (!indexMenu || indexMenu.id !== 'index_menu' || indexMenu.clientHeight === 0) return;
+
+    const hash = new URL(link.href, window.location.href).hash;
+    if (!hash) return;
+
+    let anchor = hash.substring(1);
+    try {
+      anchor = decodeURIComponent(anchor);
+    } catch (e) {}
+    const targetElement = document.getElementById(anchor);
+    if (!targetElement || !indexMenu.contains(targetElement)) return;
+
+    event.preventDefault();
+
+    const menuTop = indexMenu.getBoundingClientRect().top;
+    const targetOffset = targetElement.getBoundingClientRect().top - menuTop + indexMenu.scrollTop;
+    const maxScrollTop = indexMenu.scrollHeight - indexMenu.clientHeight;
+    const targetTop = Math.max(
+      0,
+      Math.min(targetOffset - indexMenu.clientHeight / 3.0, maxScrollTop)
+    );
+    const scrolling = Math.abs(targetTop - indexMenu.scrollTop) > 1;
+    indexMenu.scrollTo({left: 0, top: targetTop, behavior: "smooth"});
+    flashIndexEntry(targetElement, targetTop, scrolling);
+  });
+
+  var flashedElement = null;
+  var flashEndTimer = null;
+  var flashRafId = null;
+
+  function clearFlash() {
+    if (flashRafId) {
+      cancelAnimationFrame(flashRafId);
+      flashRafId = null;
+    }
+    if (flashEndTimer) {
+      clearTimeout(flashEndTimer);
+      flashEndTimer = null;
+    }
+    if (flashedElement) {
+      flashedElement.classList.remove('index-flash');
+      flashedElement = null;
+    }
+  }
+
+  function flashIndexEntry(element, targetTop, scrolling) {
+    clearFlash();
+
+    function start() {
+      clearFlash();
+      flashedElement = element;
+      // Restart the CSS animation if the same category is clicked again.
+      void element.offsetWidth;
+      element.classList.add('index-flash');
+      flashEndTimer = setTimeout(clearFlash, 1500);
+    }
+
+    // The index is already at the category, so there is no scroll to wait for.
+    if (!scrolling) {
+      start();
+      return;
+    }
+
+    // Start the flash on the frame the smooth scroll reaches the category.
+    // The still frame check covers scrolls that end short of the target.
+    var lastScrollTop = indexMenu.scrollTop;
+    var stillFrames = 0;
+
+    function waitForScrollEnd() {
+      var scrollTop = indexMenu.scrollTop;
+      if (Math.abs(scrollTop - targetTop) <= 1) {
+        flashRafId = null;
+        start();
+        return;
+      }
+      if (scrollTop === lastScrollTop) {
+        stillFrames++;
+      } else {
+        stillFrames = 0;
+        lastScrollTop = scrollTop;
+      }
+      if (stillFrames >= 3) {
+        flashRafId = null;
+        start();
+        return;
+      }
+      flashRafId = requestAnimationFrame(waitForScrollEnd);
+    }
+
+    flashRafId = requestAnimationFrame(waitForScrollEnd);
+  }
+
   // Handle URL anchors after page load
   window.addEventListener('load', function() {
     if (window.location.hash) {
       var anchor = window.location.hash.substring(1);
+      try {
+        anchor = decodeURIComponent(anchor);
+      } catch (e) {}
       var targetElement = document.getElementById(anchor);
       if (targetElement) {
         setTimeout(function() {
@@ -4480,7 +4587,8 @@
   <header>
     <h1>Create A Virtual Machine Network</h1>
     
-      <div class="description">Posted on 16 Dec 2012 in <a class="category-link" href="/index_page.html#idx-Virtualization"]">/Computer Science/Virtualization</a></div>
+      
+      <div class="description">Posted on 16 Dec 2012 in <a class="category-link" href="/index_page.html#idx-Virtualization">/Computer Science/Virtualization</a></div>
       <div class="description"><code>qemu</code><code>virt-manager</code><code>virtualization</code></div>
     
   </header>

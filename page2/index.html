@@ -4424,10 +4424,117 @@
 
   });
 
+  document.addEventListener("click", function(event) {
+    // On wide screens the side index is visible. Scroll it to the clicked
+    // category and stay on the current page. On narrow screens the side index
+    // is hidden, so keep the normal link to the index page.
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    // Keep the normal link for keyboard activation so that the index page
+    // stays reachable without a mouse.
+    if (event.detail === 0) return;
+
+    const link = event.target.closest ? event.target.closest('a.category-link') : null;
+    if (!link) return;
+    if (!indexMenu || indexMenu.id !== 'index_menu' || indexMenu.clientHeight === 0) return;
+
+    const hash = new URL(link.href, window.location.href).hash;
+    if (!hash) return;
+
+    let anchor = hash.substring(1);
+    try {
+      anchor = decodeURIComponent(anchor);
+    } catch (e) {}
+    const targetElement = document.getElementById(anchor);
+    if (!targetElement || !indexMenu.contains(targetElement)) return;
+
+    event.preventDefault();
+
+    const menuTop = indexMenu.getBoundingClientRect().top;
+    const targetOffset = targetElement.getBoundingClientRect().top - menuTop + indexMenu.scrollTop;
+    const maxScrollTop = indexMenu.scrollHeight - indexMenu.clientHeight;
+    const targetTop = Math.max(
+      0,
+      Math.min(targetOffset - indexMenu.clientHeight / 3.0, maxScrollTop)
+    );
+    const scrolling = Math.abs(targetTop - indexMenu.scrollTop) > 1;
+    indexMenu.scrollTo({left: 0, top: targetTop, behavior: "smooth"});
+    flashIndexEntry(targetElement, targetTop, scrolling);
+  });
+
+  var flashedElement = null;
+  var flashEndTimer = null;
+  var flashRafId = null;
+
+  function clearFlash() {
+    if (flashRafId) {
+      cancelAnimationFrame(flashRafId);
+      flashRafId = null;
+    }
+    if (flashEndTimer) {
+      clearTimeout(flashEndTimer);
+      flashEndTimer = null;
+    }
+    if (flashedElement) {
+      flashedElement.classList.remove('index-flash');
+      flashedElement = null;
+    }
+  }
+
+  function flashIndexEntry(element, targetTop, scrolling) {
+    clearFlash();
+
+    function start() {
+      clearFlash();
+      flashedElement = element;
+      // Restart the CSS animation if the same category is clicked again.
+      void element.offsetWidth;
+      element.classList.add('index-flash');
+      flashEndTimer = setTimeout(clearFlash, 1500);
+    }
+
+    // The index is already at the category, so there is no scroll to wait for.
+    if (!scrolling) {
+      start();
+      return;
+    }
+
+    // Start the flash on the frame the smooth scroll reaches the category.
+    // The still frame check covers scrolls that end short of the target.
+    var lastScrollTop = indexMenu.scrollTop;
+    var stillFrames = 0;
+
+    function waitForScrollEnd() {
+      var scrollTop = indexMenu.scrollTop;
+      if (Math.abs(scrollTop - targetTop) <= 1) {
+        flashRafId = null;
+        start();
+        return;
+      }
+      if (scrollTop === lastScrollTop) {
+        stillFrames++;
+      } else {
+        stillFrames = 0;
+        lastScrollTop = scrollTop;
+      }
+      if (stillFrames >= 3) {
+        flashRafId = null;
+        start();
+        return;
+      }
+      flashRafId = requestAnimationFrame(waitForScrollEnd);
+    }
+
+    flashRafId = requestAnimationFrame(waitForScrollEnd);
+  }
+
   // Handle URL anchors after page load
   window.addEventListener('load', function() {
     if (window.location.hash) {
       var anchor = window.location.hash.substring(1);
+      try {
+        anchor = decodeURIComponent(anchor);
+      } catch (e) {}
       var targetElement = document.getElementById(anchor);
       if (targetElement) {
         setTimeout(function() {
@@ -4475,91 +4582,106 @@
   
 <div class="per_post">
   <h2 class="title "><a href="/2025-07-02-Improve-Books-Section-of-My-Blog.html">Improve Books Section of My Blog</a></h2>
-  <div class="description">Posted on 02 Jul 2025 in <a class="category-link" href="/index_page.html#idx-Blog"]">/Projects/Blog</a></div>
+  
+  <div class="description">Posted on 02 Jul 2025 in <a class="category-link" href="/index_page.html#idx-Blog">/Projects/Blog</a></div>
   <div class="description"><code>blog</code><code>book</code><code>reading</code><code>life</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2025-04-27-Use-OpenAPI-Instead-of-MCP-for-LLM-Tools.html">Use OpenAPI Instead of MCP for LLM Tools</a></h2>
-  <div class="description">Posted on 27 Apr 2025 in <a class="category-link" href="/index_page.html#idx-Machine-Learning-Application"]">/Computer Science/Machine Learning Application</a></div>
+  
+  <div class="description">Posted on 27 Apr 2025 in <a class="category-link" href="/index_page.html#idx-Machine-Learning-Application">/Computer Science/Machine Learning Application</a></div>
   <div class="description"><code>machine learning</code><code>LLM</code><code>MCP</code><code>OpenAPI</code><code>gRPC</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2025-02-28-Travel-Back-To-China-2025.html">Travel Back To China: 2025 Edition</a></h2>
-  <div class="description">Posted on 28 Feb 2025 in <a class="category-link" href="/index_page.html#idx-Life"]">/Life</a></div>
+  
+  <div class="description">Posted on 28 Feb 2025 in <a class="category-link" href="/index_page.html#idx-Life">/Life</a></div>
   <div class="description"><code>China</code><code>travel</code><code>life</code><code>Paris</code><code>London</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2025-02-01-Replace-A-Dead-Node-in-My-High-Avaliable-Cluster.html">Replace A Dead Node in My High Availability Cluster</a></h2>
-  <div class="description">Posted on 01 Feb 2025 in <a class="category-link" href="/index_page.html#idx-Distributed-System-Infrastructure"]">/Computer Science/Distributed System Infrastructure</a></div>
+  
+  <div class="description">Posted on 01 Feb 2025 in <a class="category-link" href="/index_page.html#idx-Distributed-System-Infrastructure">/Computer Science/Distributed System Infrastructure</a></div>
   <div class="description"><code>Kubernetes</code><code>infrastructure</code><code>high availability</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2025-01-13-A-2-Year-Reflection.html">A 2-Year Reflection for 2023 and 2024</a></h2>
-  <div class="description">Posted on 13 Jan 2025 in <a class="category-link" href="/index_page.html#idx-Life"]">/Life</a></div>
+  
+  <div class="description">Posted on 13 Jan 2025 in <a class="category-link" href="/index_page.html#idx-Life">/Life</a></div>
   <div class="description"><code>life</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2024-12-02-PostgreSQL-High-Availability-Solutions-Part-1.html">Jepsen Test on Patroni: A PostgreSQL High Availability Solution</a></h2>
-  <div class="description">Posted on 02 Dec 2024 in <a class="category-link" href="/index_page.html#idx-Distributed-System"]">/Computer Science/Distributed System</a></div>
+  
+  <div class="description">Posted on 02 Dec 2024 in <a class="category-link" href="/index_page.html#idx-Distributed-System">/Computer Science/Distributed System</a></div>
   <div class="description"><code>database</code><code>jepsen</code><code>test</code><code>distributed system</code><code>consistency</code><code>HA</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2024-09-13-SBT-Task-to-Build-Frontend-Components.html">SBT Task to Build Frontend Components</a></h2>
-  <div class="description">Posted on 13 Sep 2024 in <a class="category-link" href="/index_page.html#idx-Scala"]">/Computer Science/Programming Language/Scala</a></div>
+  
+  <div class="description">Posted on 13 Sep 2024 in <a class="category-link" href="/index_page.html#idx-Scala">/Computer Science/Programming Language/Scala</a></div>
   <div class="description"><code>Scala</code><code>SBT</code><code>Javascript</code><code>CSS</code><code>frontend</code><code>webpack</code><code>npm</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2024-08-07-My-MacOS-Essentials.html">My MacOS Essentials</a></h2>
-  <div class="description">Posted on 07 Aug 2024 in <a class="category-link" href="/index_page.html#idx-MacOS"]">/Computer Science/Operating System/MacOS</a></div>
+  
+  <div class="description">Posted on 07 Aug 2024 in <a class="category-link" href="/index_page.html#idx-MacOS">/Computer Science/Operating System/MacOS</a></div>
   <div class="description"><code>MacOS</code><code>tools</code><code>software</code><code>desktop environment</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2024-07-27-Source-Code-of-RSS-Brain-Is-Available.html">Source Code of RSS Brain is Available</a></h2>
-  <div class="description">Posted on 27 Jul 2024 in <a class="category-link" href="/index_page.html#idx-RSS-Brain"]">/Projects/RSS Brain</a></div>
+  
+  <div class="description">Posted on 27 Jul 2024 in <a class="category-link" href="/index_page.html#idx-RSS-Brain">/Projects/RSS Brain</a></div>
   <div class="description"><code>RSS Brain</code><code>open source</code><code>source available</code><code>project</code><code>software engineer</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2024-07-12-A-Review-of-Linux-on-Surface-Pro-4.html">A Review of Linux on Surface Pro 4</a></h2>
-  <div class="description">Posted on 12 Jul 2024 in <a class="category-link" href="/index_page.html#idx-Linux"]">/Computer Science/Operating System/Linux</a></div>
+  
+  <div class="description">Posted on 12 Jul 2024 in <a class="category-link" href="/index_page.html#idx-Linux">/Computer Science/Operating System/Linux</a></div>
   <div class="description"><code>Linux</code><code>Surface</code><code>Microsoft</code><code>Operating system</code><code>tech</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2024-06-08-Create-a-Checkbox-That-Returns-Boolean-Value-for-htmx.html">Create a Checkbox That Returns Boolean Value for htmx</a></h2>
-  <div class="description">Posted on 08 Jun 2024 in <a class="category-link" href="/index_page.html#idx-Javascript"]">/Computer Science/UI/Javascript</a></div>
+  
+  <div class="description">Posted on 08 Jun 2024 in <a class="category-link" href="/index_page.html#idx-Javascript">/Computer Science/UI/Javascript</a></div>
   <div class="description"><code>HTML</code><code>htmx</code><code>Javascript</code><code>frontend</code><code>tech</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2024-06-03-Random-Video-Playlists-for-Self-Hosted-Videos.html">Random Playlists for Self Hosted Videos</a></h2>
-  <div class="description">Posted on 03 Jun 2024 in <a class="category-link" href="/index_page.html#idx-Digital-Life"]">/Computer Science/Digital Life</a></div>
+  
+  <div class="description">Posted on 03 Jun 2024 in <a class="category-link" href="/index_page.html#idx-Digital-Life">/Computer Science/Digital Life</a></div>
   <div class="description"><code>video</code><code>selfhost</code><code>vlc</code><code>kodi</code><code>media</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2024-04-18-Make-Flutter-Web-App-More-Native-Like.html">Make Flutter Web Apps More Native Like</a></h2>
-  <div class="description">Posted on 18 Apr 2024 in <a class="category-link" href="/index_page.html#idx-Flutter"]">/Computer Science/UI/Flutter</a></div>
+  
+  <div class="description">Posted on 18 Apr 2024 in <a class="category-link" href="/index_page.html#idx-Flutter">/Computer Science/UI/Flutter</a></div>
   <div class="description"><code>Flutter</code><code>web</code><code>UI</code><code>Dart</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2024-03-26-Prevent-HTMX-Lazy-Loaded-Content-From-Reload.html">Prevent htmx Lazy Loaded Content From Reloading</a></h2>
-  <div class="description">Posted on 26 Mar 2024 in <a class="category-link" href="/index_page.html#idx-Javascript"]">/Computer Science/UI/Javascript</a></div>
+  
+  <div class="description">Posted on 26 Mar 2024 in <a class="category-link" href="/index_page.html#idx-Javascript">/Computer Science/UI/Javascript</a></div>
   <div class="description"><code>htmx</code><code>web</code><code>UI</code><code>Javascript</code></div>
 </div>
 
 <div class="per_post">
   <h2 class="title "><a href="/2024-03-19-Travel-Back-to-China.html">Travel Back to China</a></h2>
-  <div class="description">Posted on 19 Mar 2024 in <a class="category-link" href="/index_page.html#idx-Life"]">/Life</a></div>
+  
+  <div class="description">Posted on 19 Mar 2024 in <a class="category-link" href="/index_page.html#idx-Life">/Life</a></div>
   <div class="description"><code>life</code><code>travel</code><code>China</code><code>Japan</code><code>Beijing</code><code>Tokyo</code></div>
 </div>
 

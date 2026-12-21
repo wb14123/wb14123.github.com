@@ -465,7 +465,25 @@ body:has(#search) {
 }
 
 .index-selected {
-  color: blue;
+  color: #0074D9;
+}
+
+.index-flash {
+  animation: index-flash 1.5s linear;
+}
+
+@keyframes index-flash {
+  0% { color: black; }
+  10% { color: #0074D9; }
+  90% { color: #0074D9; }
+  100% { color: black; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .index-flash {
+    animation: none;
+    color: #0074D9;
+  }
 }
 
 .publish-year {
